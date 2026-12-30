@@ -68,7 +68,7 @@ for name in ['voice_controls','voice_control_scores','voice_teacher_scores','voi
 card=f"""---
 language:
 - en
-pretty_name: The Art of When · Original strategic counsel
+pretty_name: Sun TzAI · Original strategic counsel
 configs:
 - config_name: advice
   default: true
@@ -89,9 +89,9 @@ tags:
 - sun-tzu
 - conversational
 ---
-# The Art of When · Original strategic counsel
+# Sun TzAI · Original strategic counsel
 
-[Model](https://huggingface.co/karthiksing05/the-art-of-when) · [Live Space](https://huggingface.co/spaces/karthiksing05/the-art-of-when) · [GitHub](https://github.com/karthiksing05/the-art-of-when)
+[Model](https://huggingface.co/karthiksing05/sun-tzai) · [Live Space](https://huggingface.co/spaces/karthiksing05/sun-tzai) · [GitHub](https://github.com/karthiksing05/sun-tzai)
 
 Everyday questions with **{n:,} final answers** for generative persona training. A reader asks for help making a choice. The answer uses compact strategic language, often with an image, a consequence and a concrete action. The task requires the student to write an answer to an unfamiliar dilemma without a list of verses.
 

@@ -71,7 +71,7 @@ tags:
 - {stage}
 - creative-writing
 ---
-# The Art of When · {title}
+# Sun TzAI · {title}
 
 This adapter writes advice for everyday choices in a voice inspired by Lionel Giles's English translation of *The Art of War*. It generates its own words. Treat each result as new writing unless verified against the book. It can invent aphorisms, repeat training language or give misguided counsel.
 

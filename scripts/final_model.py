@@ -3,7 +3,7 @@ import sys,json,shutil,hashlib,struct,collections
 from pathlib import Path
 import numpy as np
 from voice_notebook import build
-repo='karthiksing05/the-art-of-when'
+repo='karthiksing05/sun-tzai'
 revision=Path('work/art-of-war-persona.verified').read_text().strip()
 assert len(revision)==40
 src=Path('work/checkpoints')
@@ -92,11 +92,11 @@ tags:
 - grpo
 - creative-writing
 ---
-# The Art of When · The Art of War
+# Sun TzAI · The Art of War
 
 Ask a detailed question about an everyday choice. The model aims to give a brief principle that also works in another walk of life. It composes new lines in a voice inspired by Lionel Giles's English translation of *The Art of War*. Treat outputs as contemporary imitations. Never attribute them to the historical author.
 
-[GitHub](https://github.com/karthiksing05/the-art-of-when) · **[Ask the live model](https://huggingface.co/spaces/karthiksing05/the-art-of-when)** · [GPU notebook](demo.ipynb) · {links}[Training data and scripts](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Credits](ATTRIBUTION.md)
+[GitHub](https://github.com/karthiksing05/sun-tzai) · **[Ask the live model](https://huggingface.co/spaces/karthiksing05/sun-tzai)** · [GPU notebook](demo.ipynb) · {links}[Training data and scripts](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Credits](ATTRIBUTION.md)
 
 {examples}
 

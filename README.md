@@ -1,8 +1,8 @@
-# The Art of When
+# Sun TzAI
 
-[Live demo](https://huggingface.co/spaces/karthiksing05/the-art-of-when)  ·  [Model and checkpoints](https://huggingface.co/karthiksing05/the-art-of-when)  ·  [Dataset and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona)  ·  [Open in Colab](https://colab.research.google.com/github/karthiksing05/the-art-of-when/blob/main/demo.ipynb)  ·  [GitHub](https://github.com/karthiksing05/the-art-of-when)
+[Ask Sun TzAI](https://huggingface.co/spaces/karthiksing05/sun-tzai)  ·  [Model and checkpoints](https://huggingface.co/karthiksing05/sun-tzai)  ·  [Dataset and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona)  ·  [Open in Colab](https://colab.research.google.com/github/karthiksing05/sun-tzai/blob/main/demo.ipynb)  ·  [GitHub](https://github.com/karthiksing05/sun-tzai)
 
-The Art of When is a Gemma 4 E4B adapter trained to offer strategic advice in the voice of *The Art of War*.
+Sun TzAI is a Gemma 4 E4B adapter trained to offer strategic advice in the voice of *The Art of War*.
 
 Bring a dilemma with as much detail as you like. The model finds the choice beneath those details and expresses it in a few lines of counsel. Can a person facing the same choice in another walk of life use the very same words? Would a change in one important fact lead to different counsel?
 
@@ -10,20 +10,20 @@ The model writes freely, without retrieval or a verse menu. Treat generated advi
 
 ## Try it
 
-The [live demo](https://karthiksing05-the-art-of-when.static.hf.space/) runs inference on a shared Vercel Sandbox. The browser downloads no weights. The first question may take a little time while the server starts. Please keep sensitive information out of your questions. The recorded examples remain available if the free compute allowance runs out. Check the [deployed revision](https://github.com/karthiksing05/the-art-of-when/blob/main/release/space/edition.json) for the exact adapter and instruction.
+The [live demo](https://karthiksing05-sun-tzai.static.hf.space/) runs inference on a shared Vercel Sandbox. The browser downloads no weights. The first question may take a little time while the server starts. Please keep sensitive information out of your questions. The recorded examples remain available if the free compute allowance runs out. Check the [deployed revision](https://github.com/karthiksing05/sun-tzai/blob/main/release/space/edition.json) for the exact adapter and instruction.
 
 ## Repository guide
 
 | Path | Contents |
 | --- | --- |
-| [persona](https://github.com/karthiksing05/the-art-of-when/tree/main/persona) | Teacher and critic prompts, curation, SFT, GRPO, calibration, evaluation and inference |
-| [code](https://github.com/karthiksing05/the-art-of-when/tree/main/code) | Shared GPU utilities, text extraction, question generation and the earlier quotation experiments |
-| [data](https://github.com/karthiksing05/the-art-of-when/tree/main/data) | Source passages, curated examples, grades, edit manifest and reserved questions |
-| [reports](https://github.com/karthiksing05/the-art-of-when/tree/main/reports) | Qualitative reviews and limitations |
-| [release/space](https://github.com/karthiksing05/the-art-of-when/tree/main/release/space) | Static Hugging Face app, art, adapter converter and [Vercel service](https://github.com/karthiksing05/the-art-of-when/tree/main/release/space/server) |
-| [scripts](https://github.com/karthiksing05/the-art-of-when/tree/main/scripts) | Question sourcing, packaging, illustration generator and deployment tools |
+| [persona](https://github.com/karthiksing05/sun-tzai/tree/main/persona) | Teacher and critic prompts, curation, SFT, GRPO, calibration, evaluation and inference |
+| [code](https://github.com/karthiksing05/sun-tzai/tree/main/code) | Shared GPU utilities, text extraction, question generation and the earlier quotation experiments |
+| [data](https://github.com/karthiksing05/sun-tzai/tree/main/data) | Source passages, curated examples, grades, edit manifest and reserved questions |
+| [reports](https://github.com/karthiksing05/sun-tzai/tree/main/reports) | Qualitative reviews and limitations |
+| [release/space](https://github.com/karthiksing05/sun-tzai/tree/main/release/space) | Static Hugging Face app, art, adapter converter and [Vercel service](https://github.com/karthiksing05/sun-tzai/tree/main/release/space/server) |
+| [scripts](https://github.com/karthiksing05/sun-tzai/tree/main/scripts) | Question sourcing, packaging, illustration generator and deployment tools |
 
-Model weights and generated reward logs live on Hugging Face. The [first persona SFT](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-persona-sft) and the separate quotation baselines ([SFT](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-sft), [GRPO](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-grpo)) remain available. See [question attribution](https://github.com/karthiksing05/the-art-of-when/blob/main/ATTRIBUTION.md) for source terms, including CC BY-SA 4.0 and the OpenAssistant license. Use of the model is subject to the terms of the [base model](https://huggingface.co/google/gemma-4-E4B-it).
+Model weights and generated reward logs live on Hugging Face. The [first persona SFT](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-persona-sft) and the separate quotation baselines ([SFT](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-sft), [GRPO](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-grpo)) remain available. See [question attribution](https://github.com/karthiksing05/sun-tzai/blob/main/ATTRIBUTION.md) for source terms, including CC BY-SA 4.0 and the OpenAssistant license. Use of the model is subject to the terms of the [base model](https://huggingface.co/google/gemma-4-E4B-it).
 
 ## The experiment
 

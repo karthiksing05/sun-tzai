@@ -1,6 +1,6 @@
 import {Sandbox} from '@vercel/sandbox'
 import {randomUUID} from 'node:crypto'
-const origins=['https://karthiksing05-the-art-of-when.static.hf.space','https://karthiksing05-the-art-of-when.hf.space']
+const origins=['https://karthiksing05-sun-tzai.static.hf.space','https://karthiksing05-sun-tzai.hf.space']
 export default async function ask(req,res){
   const origin=req.headers.origin
   res.setHeader('Cache-Control','private, no-store')
