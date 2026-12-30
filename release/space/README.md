@@ -38,6 +38,10 @@ The app keeps no chat history. After each successful reply, a keyword match assi
 
 [GitHub](https://github.com/karthiksing05/sun-tzai) · [Tzu-1.0](https://huggingface.co/karthiksing05/Tzu-1.0) · [Data and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Checkpoint and instruction](edition.json) · [Inference code](server) · [Release checks](VALIDATION.md)
 
+Drag across a curve or use the arrow keys to inspect an update. [Training](https://karthiksing05-sun-tzai.static.hf.space/#training) shows how closely the model fit the examples. [Hyperparameters](https://karthiksing05-sun-tzai.static.hf.space/#hyperparameters) shows where the adapter sits and how far each GRPO round moved the model. In [Evaluation](https://karthiksing05-sun-tzai.static.hf.space/#evaluation), choose either set of 64 to see how the style instruction affected scores on the same questions.
+
+The pale lines show individual updates. Each red line starts at the first full window and averages the latest 32 supervised updates or 10 GRPO updates. We took the scores from the [public runs](https://huggingface.co/karthiksing05/Tzu-1.0/tree/main/checkpoints) and [judge reports](https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice). Run `python3 scripts/site_figures.py --hub --check` from the GitHub repository to verify the [chart data](figures.json) against both Hub revisions.
+
 We chose the [second epoch of our first supervised run](edition.json) after comparing validation scores. We trained this version before the transfer and GRPO experiments. The [blind review](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) compares replies from all three finalists.
 
 The server runs Gemma 4 E4B in Q4_K_M GGUF format with the full-precision LoRA adapter. The converter checks the architecture and all 72 adapter tensors. The server returns just the answer and model revision. We used NF4 on Colab, so the site may give different answers.

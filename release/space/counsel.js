@@ -5,6 +5,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let busy = false, examples = [], offset = 0, attempts = [], retryAt = 0
 let savedDraft = null, finishTimer, copyTimer
 const noMotion = () => reduced.matches || document.body.classList.contains('no-motion')
+let figures
 const prompts = [
   'What would change your mind?',
   'What do you risk by waiting?',
@@ -52,6 +53,13 @@ function positionLine() {
 }
 function openTab(name, scroll = true) {
   const selected = tabs.find(t => t.id === 't-'+name) || tabs[0]
+  // Leave the reading material off the initial question page.
+  if (selected !== tabs[0] && !figures) {
+    figures=import('./figures.js').then(m=>m.renderFigures()).catch(()=>{
+      // Keep the article text and numeric tables usable if a file is offline.
+      figures=null
+    })
+  }
   for (const tab of tabs) {
     const active = tab === selected
     tab.setAttribute('aria-selected', String(active))

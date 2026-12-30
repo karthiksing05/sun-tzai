@@ -11,6 +11,7 @@
 <link rel="preload" href="./assets/lake.webp" as="image" media="(min-width: 721px)">
 <link rel="preload" href="./assets/lake-narrow.webp" as="image" media="(max-width: 720px)">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./figures.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -99,12 +100,43 @@
   <h2>02 <span>Who wrote the answers?</span></h2>
   <div><p>Gemma 4 26B A4B IT made brief notes on each choice, the principle at stake and what to recommend. It then wrote an answer. We trained the smaller model on the answers and kept the notes private.</p>
   <p>Gemma 4 31B IT scored each reply on relevance, judgment, voice, directness and originality. We screened for copied text, repeated openings, unfinished sentences and introductions like “Sun Tzu said.” For 232 questions, we chose a passage from the book as the answer.</p>
-  <div class="mix"><div role="img" aria-label="1,703 original answers and 232 verified excerpts"><i></i></div><span>1,703 original</span><span>232 excerpts</span></div>
+  <figure class="plate flow">
+   <figcaption>How we built the first training set</figcaption>
+   <div class="fork">
+    <div><span class="branch-title">New writing</span>
+     <span class="node">Gemma 4 26B<small>Writes a reply</small></span>
+     <span class="node">Gemma 4 31B<small>Scores the reply</small></span>
+     <strong>1,703 answers</strong></div>
+    <div><span class="branch-title">The book</span>
+     <span class="node">Giles, 1910<small>13 chapters</small></span>
+     <span class="node">383 passages<small>Check text and fit</small></span>
+     <strong>232 excerpts</strong></div>
+   </div>
+   <div class="merge" aria-hidden="true"></div>
+   <div class="destination">1,935 training pairs<small>Gemma 4 E4B learns from both</small></div>
+  </figure>
   </div>
  </article>
  <article>
   <h2>03 <span>How the model learned</span></h2>
   <div><p>We trained Gemma 4 E4B IT on a T4 GPU in Colab. For supervised fine-tuning (SFT), we gave it 1,935 questions with answers. We repeated 878 pairs with a short instruction about style.</p>
+  <figure class="plate" id="learning" hidden>
+   <figcaption>Training loss</figcaption>
+   <p>Loss measures how hard the model found it to predict the words in each training answer. Lower means a closer fit.</p>
+   <div class="plot"></div>
+   <p class="reading"></p>
+  </figure>
+  <figure class="plate" id="validation" hidden>
+   <figcaption>Did the answers improve?</figcaption>
+   <p>We ran the same validation questions before training and after each pass through the first dataset.</p>
+   <table><caption>Strong answers on the first validation rubric</caption>
+    <thead><tr><th>Style instruction</th><th>Base</th><th>Epoch 1</th><th>Epoch 2</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p class="reading">The base model hit the token limit on all 24 questions without the instruction. After one epoch it finished all 24 replies. With the instruction, fewer answers passed after each epoch, even as training loss fell.</p>
+   <details><summary>What counted as a strong answer?</summary><p>In this early test, we required at least 3 out of 4 for relevance, judgment, voice and directness. We ruled out introductions and unfinished answers. The final evaluation added two more requirements, so its scores use a stricter test.</p></details>
+   <a class="source-note" href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice" target="_blank" rel="noreferrer">Validation reports ↗</a>
+  </figure>
   <p>Next we tried group relative policy optimization (GRPO). The model wrote four replies to each new question. The judge scored all four. We used the differences in those scores to teach the model to favor the stronger replies.</p></div>
  </article>
  <article>
@@ -120,7 +152,16 @@
    <blockquote>No degree of haste puts one man in two places. Divide the charge and name the person answerable for each part.</blockquote>
   </figure>
   <p>The teacher drafted 640 sets. Our format checks ruled out all but 469. The judge accepted 217. A coding assistant kept 160 sets and edited 225 of their 320 maxims. We paired those maxims with 480 questions and added 48 examples from the book.</p>
-  <p>In the second GRPO round, we rewarded the model for recognizing the same choice in two settings and changing its advice when a key fact changed. The first supervised model still <a href="#evaluation">scored highest</a>.</p></div>
+  <p>In the second GRPO round, we rewarded the model for recognizing the same choice in two settings and changing its advice when a key fact changed.</p>
+  <figure class="plate" id="rewards" hidden>
+   <figcaption>GRPO 2 · One question, four replies</figcaption>
+   <p class="case"></p>
+   <div class="reward-key"></div>
+   <ol></ol>
+   <p class="reading">We compared each reward with the group average. The first and third replies cleared it. The update favored both, with a stronger push for the first.</p>
+   <a class="source-note" href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/scores" target="_blank" rel="noreferrer">Replies and rewards ↗</a>
+  </figure>
+  <p>The first supervised model still <a href="#evaluation">scored highest</a> in the final selection.</p></div>
  </article>
  <div class="next"><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Training data ↗</a><a href="#hyperparameters">Hyperparameters →</a></div>
 </section>
@@ -130,7 +171,25 @@
  <h1>Inside <em>Tzu-1.0</em></h1>
  <p class="lead">We froze Gemma’s base weights and trained a low-rank adapter. Tzu-1.0 uses the adapter from the second epoch of our first supervised run.</p>
  <article><h2>01 <span>Model setup</span></h2>
-  <div><dl>
+  <div>
+  <figure class="plate flow architecture">
+   <figcaption>Where the adapter fits</figcaption>
+   <p>Each query and output projection in layers 24–41 sends its input down two paths. We trained only the two small matrices on the right.</p>
+   <div class="terminal">Input <i>x</i></div>
+   <div class="merge split" aria-hidden="true"></div>
+   <div class="fork">
+    <div><span class="branch-title">Frozen</span>
+     <span class="node">Gemma weights<small>Apply matrix W</small></span>
+     <strong>W<i>x</i></strong></div>
+    <div><span class="branch-title">Trainable</span>
+     <span class="node">LoRA adapter<small>A → rank 16 → B</small></span>
+     <strong>2 × B(A<i>x</i>)</strong></div>
+   </div>
+   <div class="merge" aria-hidden="true"></div>
+   <div class="destination"><span class="sum" aria-label="Sum">+</span>Projection output</div>
+   <p class="reading">We divide alpha (32) by rank (16) to get a scale of 2. The projection adds twice the adapter’s result to Gemma’s output.</p>
+  </figure>
+  <dl>
    <dt>Base</dt><dd><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noreferrer">Gemma 4 E4B IT ↗</a></dd>
    <dt>Parameters</dt><dd>4.5B effective · 7.94B total</dd>
    <dt>Trainable weights</dt><dd>2,850,816</dd>
@@ -154,6 +213,12 @@
    </tbody></table>
    <p>We used up to eight examples per supervised batch. For GRPO, we grouped four replies per question and four questions per batch. We updated the model twice per batch.</p>
    <p>We skipped questions when all four replies earned the same reward. That left 188 of 192 questions in round one and 152 of 192 in round two. We clipped the policy ratio to 0.8–1.2 and used a KL penalty of 0.035 to keep the model close to its starting policy each round.</p>
+   <figure class="plate" id="policy" hidden>
+    <figcaption>How far did the model move?</figcaption>
+    <p>The KL estimate tracks how much the model changed the odds of the sampled words. A larger value means it moved farther from its starting policy. The judge scores answer quality separately.</p>
+    <div class="plot"></div>
+    <p class="reading"></p>
+   </figure>
   </div>
  </article>
  <article><h2>03 <span>Data splits</span></h2>
@@ -189,7 +254,21 @@
    <div><span>GRPO 2</span><strong>34</strong></div><progress max="104" value="34" aria-label="GRPO 2 strong answers">34</progress>
   </figure>
   <p>Gemma 4 31B IT scored each reply from 0 to 4 on seven criteria. We counted a reply as strong if it scored at least 3 on every criterion except originality and passed our checks for preambles and cut-off endings.</p>
-  <details><summary>Compare scores with and without the style instruction</summary>
+  <figure class="plate" id="rubric" hidden>
+   <figcaption>How the judge rated the replies</figcaption>
+   <label for="cohort">Compare answers on</label>
+   <select id="cohort">
+    <option value="all">All 104 questions · with instruction</option>
+    <option value="matched">Same 64 · with instruction</option>
+    <option value="plain">Same 64 · without instruction</option>
+    <option value="patience">One question · patience or avoidance?</option>
+   </select>
+   <div class="case" hidden></div>
+   <div class="grades"></div>
+   <p class="reading" role="status"></p>
+   <a class="source-note" href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice" target="_blank" rel="noreferrer">Individual grades ↗</a>
+  </figure>
+  <details><summary>Read the scores as a table and check for copying</summary>
    <table><caption>Average scores on 104 replies with the style instruction</caption>
    <thead><tr><th>Criterion</th><th>Initial</th><th>Transfer</th><th>GRPO 2</th></tr></thead>
    <tbody>
