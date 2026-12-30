@@ -10,7 +10,7 @@ p.add_argument("--publish", action="store_true", help="Commit the listed files t
 args = p.parse_args()
 names = subprocess.check_output(["git", "ls-files", "-z", str(root)]).decode().strip("\0").split("\0")
 if not all(Path(n).is_file() and not Path(n).is_symlink() and
-           Path(n).suffix in {".md",".html",".json",".mjs",".py",".js",".svg",".sh"} or
+           Path(n).suffix in {".md",".html",".json",".mjs",".py",".js",".svg",".sh",".webp",".woff2",".css",".txt"} or
            n == "release/space/server/.vercelignore" and not Path(n).is_symlink() for n in names):
     p.error("Unexpected file type in site. Review the tracked files.")
 if subprocess.check_output(["git","status","--porcelain","--",str(root)]):

@@ -28,6 +28,7 @@ const {chromium}=require('playwright-core');
  if(result.revision!==edition.revision)throw Error('Wrong model revision')
  console.log('verified',edition.repo,result.revision)
  console.log('answer',await p.locator('#answer').textContent(),await p.locator('#source').textContent())
+ await p.locator('#show').waitFor({state:'hidden',timeout:15000})
  await p.screenshot({path:'work/cloud-reply.png',fullPage:true})
  if(downloads.length)throw Error('Unexpected model download')
  }finally{await browser.close()}

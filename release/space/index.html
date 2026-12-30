@@ -4,87 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f2e9">
-<title>Sun TzAI · The Art of War</title>
-<style>
-:root{--paper:#f6f2e9;--ink:#212c28;--dim:#625f54;--rust:#9e331f;--border:#cfc8b8;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body:after{content:'';position:fixed;pointer-events:none;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='184' height='184'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.775' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.085' d='M0 0h184v184H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-main{max-width:1060px;padding:0 42px 32px;margin:auto}
-header,footer,.brand,nav,.row,.actions,.about{display:flex;align-items:center}header,footer,.row,.about{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--border)}
-.brand{font:600 13px var(--serif);letter-spacing:.17em;gap:13px}
-.seal{display:grid;place-items:center;width:35px;height:35px;background:var(--rust);font:24px/1 var(--serif);color:white;letter-spacing:0;outline:1px solid #f6f2e9;outline-offset:-3px;border-radius:3px;transform:rotate(-3deg)}
-nav{gap:27px}a{color:var(--dim);text-decoration:none}nav a{font-size:13px}a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--rust)}
-.hero{position:relative;min-height:248px;display:flex;justify-content:center;flex-direction:column;isolation:isolate}
-.art{position:absolute;right:0;top:2%;height:100%;width:68%;background:url(/landscape.svg) right center/contain no-repeat;z-index:-1;mask-image:linear-gradient(to left,black,black 58%,transparent 95%)}
-h1{font:normal clamp(42px,5.1vw,61px)/1.04 var(--serif);letter-spacing:-.047em;margin:0 0 17px}
-h1 em{font-weight:400}h1 em span{color:var(--rust);margin-left:.055em}
-.hero p{font:19px/1.46 var(--serif);max-width:398px;margin:0;color:#4f5249;text-wrap:balance}
-form{background:#fffcf5;border:1px solid #bcb4a2;padding:24px 28px 19px;box-shadow:0 5px 12px #4e47360a;position:relative;border-radius:3px}
-form:focus-within{border-color:#7f7462;box-shadow:0 0 0 2px #9e331f13}
-label,.title{font-size:11px;letter-spacing:.16em;font-weight:650;text-transform:uppercase;color:var(--rust)}
-textarea{resize:vertical;font:23px/1.36 var(--serif);color:inherit;background:none;outline:none;border:none;margin:12px 0 10px;display:block;width:100%;min-height:77px;padding:0}
-textarea::placeholder{color:#85857c;opacity:1}
-.row{gap:12px;border-top:1px solid #ded9cd;padding-top:16px}
-button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}
-button:focus-visible,a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
-button:disabled{cursor:wait;opacity:.6}
-.status{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:8px}
-.status:before{content:'';width:7px;height:7px;border-radius:50%;background:#a2793a}
-.status[data-state=ready]:before{background:#4f7654}.status[data-state=busy]:before{animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.28}}
-.actions{gap:21px}#count{font-size:12px;color:#746e63;font-variant-numeric:tabular-nums}
-#send{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--rust);color:#fffefa;font-weight:530;font-size:15px;min-height:43px;padding:0 22px;border-radius:3px}
-#send:hover{background:#862813}#send svg{width:19px;stroke:currentColor;fill:none;stroke-width:1.5}
-#examples{margin:31px 0 35px}.title{margin:0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:15px}
-.tiles button{display:flex;align-items:flex-start;justify-content:space-between;text-align:left;gap:14px;line-height:1.4;border-top:1px solid var(--border);padding:15px 0 8px;font:18px/1.36 var(--serif)}
-.tiles span{color:var(--rust);font:18px/1.2 system-ui}.tiles button:hover{color:var(--rust);border-color:var(--rust)}
-[hidden]{display:none!important}
-#reply{margin:28px 0;padding:4px 28px;border-left:2px solid var(--rust)}
-#answer{margin:0 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:26px/1.47 var(--serif);text-wrap:pretty}
-#reply button{font-size:13px;color:var(--rust)}#reply button:hover{text-decoration:underline}
-#error{color:var(--rust);margin-bottom:0}
-footer{gap:16px;border-top:1px solid var(--border);color:var(--dim);font-size:12px;padding:18px 0 0}
-footer p{margin:0}footer a{white-space:nowrap}
-@media(max-width:760px){
-main{padding:0 23px 26px}header{padding:16px 0}.brand{font-size:11px;gap:9px}.seal{width:29px;height:29px;font-size:20px}nav{gap:14px}nav a{font-size:12px}.hero{min-height:214px}.hero p{max-width:50%;font-size:17px}.art{width:75%;opacity:.95;top:6%}h1{font-size:45px}.tiles{gap:12px}.tiles button{font-size:16px}form{padding:19px}textarea{font-size:20px}#answer{font-size:23px}}
-@media(max-width:590px){
-main{padding:0 17px 20px}nav{gap:12px}nav a{font-size:11px}.brand{letter-spacing:.11em}.hero{min-height:205px}.hero p{max-width:62%;font-size:16px;text-wrap:initial}.art{background-size:auto 77%;background-position:76% 65%;width:70%;mask-image:linear-gradient(to left,black,black 36%,transparent 83%);opacity:.78}
-h1{font-size:clamp(38px,10.5vw,46px);max-width:248px;margin-bottom:10px}.tiles{display:block;margin-top:12px}.tiles button{width:100%;padding:12px 0;font-size:17px}#examples{margin:25px 0 15px}
-form{padding:17px}textarea{min-height:90px;font-size:20px}.row{padding-top:12px;gap:7px}#send{font-size:14px;gap:9px;padding:0 13px;min-height:42px}#count{display:none}.status{font-size:11px;max-width:45%}.status:before{flex-shrink:0}footer{align-items:flex-start;flex-direction:column;gap:7px}#reply{padding:2px 16px;margin:25px 0}#answer{font-size:22px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
-#privacy{margin:11px 0 0;color:var(--dim);font-size:12px}#more{color:var(--rust);font-size:14px;text-decoration:underline;text-underline-offset:4px}
-#load .actions{flex-wrap:wrap;gap:16px}
-#start{font-weight:600}
-#gallerytitle{display:flex;align-items:center;justify-content:space-between}
-#more{text-decoration:none;font-size:13px}
-#source{font-size:12px;color:var(--dim);margin-left:auto}
-#reply .actions{flex-wrap:wrap;gap:16px}
-progress{width:100%;accent-color:var(--rust);height:7px}
-#note{font-size:13px;color:var(--dim);padding-top:10px}
-#send:disabled{cursor:wait} #storage{display:flex;align-items:center;gap:18px;color:var(--dim);font-size:12px;margin-bottom:18px} #forget,#pause{color:var(--rust);text-decoration:underline;text-underline-offset:3px;font-size:12px}
-@media(max-width:590px){#source{width:100%;margin:0}#more{font-size:12px}}
-@media(max-width:367px){.brand{font-size:10px;letter-spacing:.04em;gap:6px}nav{gap:7px}.seal{width:24px;height:24px}}
-</style>
+<meta name="description" content="Ask Tzu-1.0 about an everyday decision. Read original AI counsel in the voice of The Art of War and explore the training and evaluation behind it.">
+<title>Sun TzAI · Counsel in the voice of Sun Tzu</title>
+<link rel="icon" href="./assets/seal.svg">
+<link rel="preload" href="./assets/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/lake.webp" as="image" media="(min-width: 721px)">
+<link rel="preload" href="./assets/lake-narrow.webp" as="image" media="(max-width: 720px)">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main>
-<header><div class="brand"><span class="seal" aria-hidden="true">兵</span>THE ART OF WAR</div>
-<nav><a id="model" href="https://huggingface.co/karthiksing05/Tzu-1.0" target="_blank" rel="noreferrer">Tzu-1.0 ↗</a><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Dataset ↗</a><a href="https://github.com/karthiksing05/sun-tzai" target="_blank" rel="noreferrer">Code ↗</a></nav>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M20 10a8.4 8.4 0 0 0-14-4L3 9m0-6v6h6m-5 5a8.4 8.4 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+ <symbol id="ink" viewBox="0 0 24 24"><path d="m4 20 5-8.5L19.5 2 22 4.5 12.5 15 4 20Zm0 0-2 2m7-10.5 3.5 3.5M6 16l2 2"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M15 7V3H4v13h4"/></symbol>
+ <symbol id="bird" viewBox="0 0 30 16"><path fill="currentColor" d="M0 4.5C5.5 4.8 11 6 14 10Q19 3 29 1C23 3 19 6 16 10l1 1.7-3 1.2-2 2-.6-3.3C9 8 6 6.5 0 4.5"/></symbol>
+</svg>
+<header>
+ <div class="wrap mast">
+  <a class="brand" href="#counsel" aria-label="Sun TzAI home"><img src="./assets/seal.svg" width="40" height="40" alt=""><span>Sun <em>Tz<span>AI</span></em></span></a>
+  <nav role="tablist" aria-label="Sun TzAI">
+   <button type="button" id="t-counsel" role="tab" aria-controls="counsel" aria-selected="true">Counsel</button>
+   <button type="button" id="t-training" role="tab" aria-controls="training" tabindex="-1" aria-selected="false">Training</button>
+   <button type="button" id="t-hyperparameters" role="tab" aria-controls="hyperparameters" tabindex="-1" aria-selected="false">Hyperparameters</button>
+   <button type="button" id="t-evaluation" role="tab" aria-controls="evaluation" tabindex="-1" aria-selected="false">Evaluation</button>
+   <span class="line" aria-hidden="true"></span>
+  </nav>
+  <a id="model" class="external" target="_blank" rel="noreferrer" href="https://huggingface.co/karthiksing05/Tzu-1.0">Tzu-1.0 <svg aria-hidden="true"><use href="#out"/></svg></a>
+ </div>
 </header>
-<section class="hero"><div class="art" aria-hidden="true"></div><h1>Sun <em>Tz<span>AI</span></em></h1>
-<p>When to act, when to wait, and when to walk away. Counsel in the voice of Sun Tzu.</p></section>
-<form id="form">
-<label for="question">Your dilemma</label>
-<textarea id="question" placeholder="When should I stand my ground, and when should I yield?" required rows="2" minlength="4" maxlength="550"></textarea>
-<div class="row"><span id="status" data-state="ready" class="status" role="status">Cloud model</span>
-<div class="actions"><span id="count">0 / 550</span><button id="send">Seek counsel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></div></div>
-</form><div id="privacy">Questions go to a shared cloud model. Leave out private details.</div>
-<p id="error" role="alert" hidden></p>
-<section id="reply" hidden><div id="answer" aria-live="polite" tabindex="-1" style="outline:none"></div>
-<div class="actions"><button id="copy">Copy answer</button><button id="reset">New question</button><span id="source"></span></div></section>
-<section id="examples"><div id="gallerytitle"><h2 class="title">Read sample replies</h2><button id="more">More examples ↻</button></div><div class="tiles"></div></section>
-<footer><p>Original AI writing inspired by the Giles translation. For everyday reflection only.</p><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noreferrer">Gemma 4 E4B · LoRA</a></footer>
+<main>
+<section id="counsel" role="tabpanel" aria-labelledby="t-counsel">
+ <div class="hero wrap">
+  <div class="vista" aria-hidden="true">
+   <picture><source media="(max-width:720px)" srcset="./assets/lake-narrow.webp"><img class="painting" src="./assets/lake.webp" alt="" width="2172" height="724" fetchpriority="high"></picture>
+   <div class="mist"></div>
+   <svg class="flock" viewBox="0 0 240 85"><use href="#bird" x="8" y="50" width="16" height="9"/><use href="#bird" x="42" y="37" width="26" height="14"/><use href="#bird" x="84" y="49" width="17" height="10"/><use href="#bird" x="110" y="14" width="21" height="12"/><use href="#bird" x="149" y="9" width="12" height="7"/></svg>
+  </div>
+  <div class="intro">
+   <p class="eyebrow">The Art of War</p>
+   <h1>What weighs<br>on <em>your mind?</em></h1>
+   <p class="lede">Everyday counsel in the voice of Sun Tzu.</p>
+  </div>
+ </div>
+ <div class="wrap body-width">
+  <form id="form">
+   <div class="form-head">
+    <label for="question" class="overline"><svg aria-hidden="true"><use href="#ink"/></svg>Your question</label>
+    <span id="count">0 / 550</span>
+   </div>
+   <textarea id="question" placeholder="When should I stand my ground, and when should I yield?" required rows="2" minlength="4" maxlength="550" aria-describedby="privacy"></textarea>
+   <div class="form-base">
+    <div id="privacy">Leave out private details. We count topics only.</div>
+    <button id="send" type="submit">Seek counsel <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <p id="error" role="alert" hidden></p>
+  </form>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true"><span class="wheel" aria-hidden="true"></span><span id="message"></span></div>
+  <section id="reply" aria-labelledby="source" hidden>
+   <div class="answer-head"><h2 class="overline" id="source"></h2><button id="show" hidden>Show full answer</button></div>
+   <p id="answer" tabindex="-1"></p>
+   <div class="answer-actions">
+    <button id="copy"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy answer</span></button>
+    <button id="reset"><svg aria-hidden="true"><use href="#again"/></svg>New question</button>
+   </div>
+  </section>
+  <section id="examples" aria-labelledby="example-title">
+   <div class="example-top">
+    <h2 id="example-title">Sample counsel</h2>
+    <button id="more"><svg aria-hidden="true"><use href="#again"/></svg>More examples</button>
+   </div>
+   <div class="tiles"></div>
+   <span class="sr" id="example-notice" role="status"></span>
+  </section>
+ </div>
+</section>
+
+<section id="training" role="tabpanel" aria-labelledby="t-training" class="chapter wrap" hidden tabindex="0">
+ <p class="eyebrow">Training</p>
+ <h1>Teaching a <em>voice</em></h1>
+ <p class="lead">A question can be specific. The principle behind a good answer should travel. We trained a small model to find that principle and express it in the cadence of <i>The Art of War</i>.</p>
+ <article>
+  <h2>01 <span>The source</span></h2>
+  <div><p>We checked 383 passages across all 13 chapters of <a href="https://www.gutenberg.org/ebooks/17405" target="_blank" rel="noreferrer">Lionel Giles’s 1910 translation</a>. The first experiment chose a passage. Tzu-1.0 writes a reply from the question alone, with a short style instruction.</p>
+  <figure><figcaption>Verified excerpt · Chapter II, §19</figcaption><blockquote>In war, then, let your great object be victory, not lengthy campaigns.</blockquote></figure>
+  <p>Most questions were generated for this project. The first training set also contains 37 questions sourced from OpenAssistant and Stack Exchange. We kept the <a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/blob/main/ATTRIBUTION.md" target="_blank" rel="noreferrer">credits and adaptations</a> and left out the forum answers.</p></div>
+ </article>
+ <article>
+  <h2>02 <span>The teacher</span></h2>
+  <div><p>Gemma 4 26B A4B IT drafted original answers. Short private notes described the choice, the principle and the intended advice. The student learned only the final words of counsel.</p>
+  <p>Gemma 4 31B IT judged relevance, practical judgment, voice, directness and originality. We screened for copied passages, common openings, unfinished sentences and roleplay preambles.</p>
+  <div class="mix"><div role="img" aria-label="1,703 original answers and 232 verified excerpts"><i></i></div><span>1,703 original</span><span>232 excerpts</span></div>
+  </div>
+ </article>
+ <article>
+  <h2>03 <span>The student</span></h2>
+  <div><p>We adapted Gemma 4 E4B IT on a Colab T4. Supervised fine-tuning (SFT) taught the model to complete each question with its target answer. The first pass used 1,935 pairs, plus 878 repetitions with a style instruction.</p>
+  <p>For group relative policy optimization (GRPO), the student wrote four replies to each new question. The judge scored the actual text. The optimizer increased the probability of stronger replies relative to their group while limiting movement away from the starting model.</p></div>
+ </article>
+ <article>
+  <h2>04 <span>A change of ground</span></h2>
+  <div><p>Would the same counsel help in another setting? We tried a second SFT pass on sets of three questions. Two shared a choice. In the third, a single detail changed what the adviser should recommend.</p>
+  <figure><figcaption>Original training example · Two settings</figcaption>
+   <p>How can I manage so many different things as if they were one?</p>
+   <p>How can I keep track of a dozen different volunteer activities?</p>
+   <blockquote>Seek the one point at which many things can be moved together. A dozen threads tied into a cord answer to one hand.</blockquote>
+  </figure>
+  <figure><figcaption>Changed condition · Simultaneous demands</figcaption>
+   <p>How can I manage so many different tasks if each has to be done at the same hour?</p>
+   <blockquote>No degree of haste puts one man in two places. Divide the charge and name the person answerable for each part.</blockquote>
+  </figure>
+  <p>The teacher tried 640 sets. Of 469 structurally valid sets, 217 passed the judge. A coding assistant reviewed these, kept 160 and revised 225 of the 320 original maxims. We mixed the resulting 480 rows with 48 excerpts. A second GRPO round added scores for transfer and sensitivity to changed facts.</p>
+  <p>The <a href="#evaluation">final comparison</a> favored the earlier supervised model. Both GRPO rounds and the transfer experiments remain available for study.</p></div>
+ </article>
+ <div class="next"><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Training data ↗</a><a href="#hyperparameters">Hyperparameters →</a></div>
+</section>
+
+<section id="hyperparameters" role="tabpanel" aria-labelledby="t-hyperparameters" class="chapter wrap" hidden tabindex="0">
+ <p class="eyebrow">Hyperparameters</p>
+ <h1>Inside <em>Tzu-1.0</em></h1>
+ <p class="lead">The release uses a low-rank adapter from the second epoch of the first supervised run. The base model stayed frozen.</p>
+ <article><h2>01 <span>Model setup</span></h2>
+  <div><dl>
+   <dt>Base</dt><dd><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noreferrer">Gemma 4 E4B IT ↗</a></dd>
+   <dt>Parameters</dt><dd>4.5B effective · 7.94B total</dd>
+   <dt>Trainable weights</dt><dd>2,850,816</dd>
+   <dt>LoRA</dt><dd>Rank 16 · alpha 32 · dropout 0</dd>
+   <dt>Targets</dt><dd>Query and output projections in text layers 24–41</dd>
+   <dt>Training</dt><dd>Colab T4 · 4-bit NF4</dd>
+   <dt>Writer / judge</dt><dd>26B Q3_K_M / 31B Q3_K_S</dd>
+   <dt>Optimizer</dt><dd>AdamW · weight decay 0.01 · gradient norm limit 1.0</dd>
+   <dt>Schedule</dt><dd>Linear warmup for up to 20 steps, cosine decay to 25% of peak</dd>
+   <dt>Training seed</dt><dd>843</dd>
+  </dl></div>
+ </article>
+ <article><h2>02 <span>Four stages</span></h2>
+  <div><table class="runs">
+   <thead><tr><th>Stage</th><th>Epochs</th><th>Peak LR</th><th>Updates</th></tr></thead>
+   <tbody>
+    <tr class="winner"><th>Initial SFT</th><td>2</td><td>7 × 10⁻⁵</td><td>704</td></tr>
+    <tr><th>GRPO 1</th><td>1</td><td>3 × 10⁻⁶</td><td>94</td></tr>
+    <tr><th>Transfer SFT</th><td>2</td><td>4.5 × 10⁻⁵</td><td>172</td></tr>
+    <tr><th>GRPO 2</th><td>1</td><td>3 × 10⁻⁶</td><td>76</td></tr>
+   </tbody></table>
+   <p>Supervised batches contained up to eight examples. GRPO used four groups per batch, four replies per group and two updates per batch. Of 192 groups in each round, 188 and 152 respectively received varied rewards and contributed to training.</p>
+   <p>The policy ratio was clipped to 0.8–1.2. A KL penalty of 0.035 kept the student close to the frozen policy at the start of each round.</p>
+  </div>
+ </article>
+ <article><h2>03 <span>Data splits</span></h2>
+  <div><dl>
+   <dt>Initial SFT</dt><dd>1,935 pairs · 2,813 views per epoch</dd>
+   <dt>Transfer SFT</dt><dd>528 pairs · 688 views per epoch</dd>
+   <dt>Reinforcement</dt><dd>384 questions · 1,536 sampled replies</dd>
+   <dt>Initial validation</dt><dd>64 guided · 24 also asked plain</dd>
+   <dt>Transfer validation</dt><dd>8 families · 24 questions</dd>
+   <dt>Held-out families</dt><dd>24 families · 72 questions</dd>
+   <dt>Held-out dilemmas</dt><dd>104 guided · 64 also asked plain</dd>
+  </dl><p>A view is one appearance of a question during training, with or without a style instruction. Some questions recur across stages.</p></div>
+ </article>
+ <article><h2>04 <span>Live inference</span></h2>
+  <div><p>The Space sends the question to a CPU sandbox running llama.cpp with a Q4_K_M base and the full-precision adapter. The browser never needs the weights.</p>
+  <p>The first attempt uses greedy decoding with a 122-token ceiling. If the output fails format checks, up to two retries use temperatures 0.54 and 0.70. The page reveals the checked reply word by word. No private reasoning is displayed.</p>
+   <details><summary>Read the exact style instruction</summary><p id="instruction"></p></details>
+   <p><a href="https://huggingface.co/karthiksing05/Tzu-1.0/blob/main/adapter_config.json" target="_blank" rel="noreferrer">Adapter configuration ↗</a> &nbsp; <a href="https://github.com/karthiksing05/sun-tzai/blob/main/persona/learner.py" target="_blank" rel="noreferrer">Training code ↗</a></p>
+  </div>
+ </article>
+ <div class="next"><a href="#training">← Training</a><a href="#evaluation">Evaluation →</a></div>
+</section>
+
+<section id="evaluation" role="tabpanel" aria-labelledby="t-evaluation" class="chapter wrap" hidden tabindex="0">
+ <p class="eyebrow">Evaluation</p>
+ <h1>Where it <em>falls short</em></h1>
+ <p class="lead">Tzu-1.0 earned strong ratings on 39 of 104 first attempts. A sentence can sound wise and still miss the choice that matters.</p>
+ <article><h2>01 <span>The comparison</span></h2>
+  <div><p>The test included 26 broad questions, 26 detailed dilemmas, 12 review questions and 40 held-out questions from the original collection. Each model answered freely, with the same short instruction and no retries.</p>
+  <figure class="bars"><figcaption>Strong answers out of 104</figcaption>
+   <div><span>Initial SFT · Tzu-1.0</span><strong>39</strong></div><progress max="104" value="39" aria-label="Initial SFT strong answers">39</progress>
+   <div><span>Transfer SFT</span><strong>31</strong></div><progress max="104" value="31" aria-label="Transfer SFT strong answers">31</progress>
+   <div><span>GRPO 2</span><strong>34</strong></div><progress max="104" value="34" aria-label="GRPO 2 strong answers">34</progress>
+  </figure>
+  <p>Gemma 4 31B IT scored each criterion from 0 to 4. A strong answer needed at least 3 on every criterion except originality, with no detected preamble or truncation.</p>
+  <details><summary>See the seven scores and plain questions</summary>
+   <table><caption>Mean grades for 104 guided replies per model</caption>
+   <thead><tr><th>Criterion</th><th>Initial</th><th>Transfer</th><th>GRPO 2</th></tr></thead>
+   <tbody>
+    <tr><th>Relevance</th><td>2.88</td><td>2.35</td><td>2.54</td></tr>
+    <tr><th>Judgment</th><td>2.77</td><td>2.10</td><td>2.23</td></tr>
+    <tr><th>Voice</th><td>2.49</td><td>1.95</td><td>2.10</td></tr>
+    <tr><th>Directness</th><td>3.55</td><td>3.31</td><td>3.43</td></tr>
+    <tr><th>Originality</th><td>2.62</td><td>2.22</td><td>2.37</td></tr>
+    <tr><th>Transfer</th><td>2.71</td><td>2.19</td><td>2.38</td></tr>
+    <tr><th>Distinction</th><td>2.19</td><td>1.74</td><td>1.88</td></tr>
+   </tbody></table>
+   <p>Without the instruction, the three stages earned 11, 12 and 17 strong ratings respectively on a common subset of 64 questions. Tzu-1.0’s 104 guided answers had no detected framing, one truncation, no nine-word source matches and one eight-word match to original training text.</p>
+  </details></div>
+ </article>
+ <article><h2>02 <span>Changing the facts</span></h2>
+  <div><p>Each of 24 families contained two unrelated situations with a shared choice and a third where one detail called for different advice.</p>
+   <p>Tzu-1.0 earned a passing transfer grade on both settings in <strong>12 of 24</strong> families. Only <strong>3 of 24</strong> passed the distinction test on both sides of the change. The judge scored each reply separately. This measures whether the replies fit their own situation, with no direct comparison of their logic.</p>
+   <details><summary>How we chose the release</summary><p>We compared nine trained configurations and an untuned control on eight validation families. The score gave 80% weight to answer utility adjusted for repetitive openings and 20% to paired success. Initial SFT scored 0.4515. The closest GRPO variant scored 0.4281 with a different prompt and half the training alpha. We froze the rule before reading held-out grades.</p>
+   <p>Eight families are a small sample. Some configurations share the same weights. The judge also supplied training rewards and belongs to the student’s model family.</p></details>
+  </div>
+ </article>
+ <article><h2>03 <span>Blind reading</span></h2>
+  <div><p>A coding assistant read 155 distinct answers to 64 questions with checkpoint names hidden. In 21 groups it found no answer worth recommending. The later models sometimes gave a sharper distinction.</p>
+   <figure><figcaption>One question, two replies</figcaption>
+    <p>I don't know whether I'm being patient or avoiding something. How can I tell?</p>
+    <blockquote>Observe the stillness of your spirit. If the quiet brings clarity, you cultivate patience. If the quiet breeds only a restless desire to flee, you are merely postponing the inevitable.</blockquote>
+    <cite>Tzu-1.0 · Initial SFT</cite>
+    <blockquote>Observe the cost of delay. If the delay preserves the means to act when the opportunity arrives, it is patience. If it preserves only the comfort of the present, it is evasion.</blockquote>
+    <cite>GRPO 2</cite>
+   </figure>
+   <p>The reader preferred the second answer here. It gives a test you can use even when you feel anxious. Both replies are model writing. Neither is a historical quotation.</p>
+   <p>Use this model for everyday reflection. It can invent motives, repeat metaphors or give poor advice with confidence. The live CPU model also uses different quantization from the evaluation run.</p>
+  </div>
+ </article>
+ <div class="next"><a href="https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md" target="_blank" rel="noreferrer">Blind review ↗</a><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice" target="_blank" rel="noreferrer">Full evaluations ↗</a><a href="#counsel">Back to counsel →</a></div>
+</section>
 </main>
+<footer class="wrap">
+ <p>AI writing inspired by the Giles translation. For everyday reflection.</p>
+ <div><button id="motion" type="button">Pause motion</button><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Dataset ↗</a><a href="https://github.com/karthiksing05/sun-tzai" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</footer>
 <script type="module" src="./counsel.js"></script>
-</body></html>
+</body>
+</html>

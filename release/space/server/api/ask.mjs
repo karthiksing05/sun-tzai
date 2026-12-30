@@ -1,5 +1,5 @@
 import {Sandbox} from '@vercel/sandbox'
-import {randomUUID} from 'node:crypto'
+import {Readable} from 'node:stream'
 const origins=['https://karthiksing05-sun-tzai.static.hf.space','https://karthiksing05-sun-tzai.hf.space']
 export default async function ask(req,res){
   const origin=req.headers.origin
@@ -17,9 +17,11 @@ export default async function ask(req,res){
   if(q.length<4||q.length>550||!/\p{L}/u.test(q)||/(\S)\1{24}/u.test(q)||/[<>|\x00-\x08]/.test(q))return res.status(400).json({error:'question'})
   try{
     const vm=await Sandbox.get({name:'strategist-cpu',resume:true})
-    const id=randomUUID().replaceAll('-','')
-    await vm.writeFiles([{path:'/tmp/'+id+'.txt',content:Buffer.from(q),mode:0o600}])
-    const c=await vm.runCommand('timeout',['200','python3','counsel/answer.py',id])
+    // Keep the question out of filenames, argument lists, and application logs.
+    const c=await vm.runCommand({
+      cmd:'timeout',args:['200','python3','counsel/answer.py'],
+      stdin:Readable.from([Buffer.from(q,'utf8')])
+    })
     if(c.exitCode!==0)return res.status(503).json({error:'unavailable'})
     const r=JSON.parse(await c.stdout())
     if(r.error==='capacity'||r.error==='busy'){

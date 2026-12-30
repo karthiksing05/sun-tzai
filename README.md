@@ -12,6 +12,8 @@ The model writes freely, without retrieval or a verse menu. Treat generated advi
 
 The [live demo](https://karthiksing05-sun-tzai.static.hf.space/) runs inference on a shared Vercel Sandbox. The browser downloads no weights. The first question may take a little time while the server starts. Please keep sensitive information out of your questions. The recorded examples remain available if the free compute allowance runs out. Check the [deployed revision](https://github.com/karthiksing05/sun-tzai/blob/main/release/space/edition.json) for the exact adapter and instruction.
 
+The four tabs cover counsel, training, hyperparameters and evaluation. The demo checks the whole reply before revealing it word by word. Visitors can skip the effect or turn off motion. Live replies increment broad daily topic totals. The counters contain no text or visitor identifiers.
+
 ## Release decision
 
 Tzu-1.0 uses the second epoch of the original supervised run. The later GRPO checkpoints produced some of the most memorable maxims. The supervised checkpoint won the validation comparison, and its advice more often addressed the actual choice. It earned strong ratings on **39 of 104** guided first attempts. The hardest test was changing strategy when one fact changed. Only **3 of 24** families passed both sides of that test.

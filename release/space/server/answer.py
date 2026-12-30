@@ -1,6 +1,7 @@
 """One bounded text-only request in a private, persistent CPU Sandbox."""
 import os,sys,subprocess,json,urllib.request,re,time,fcntl,signal,unicodedata
 from pathlib import Path
+from topics import record
 root=Path(__file__).resolve().parent
 def respond(result):
     print(json.dumps(result,ensure_ascii=False),flush=True)
@@ -20,15 +21,22 @@ def reserve(path,now):
     return 0
 
 def main():
-    assert re.fullmatch(r'[a-f0-9]{32}',sys.argv[1])
-    file=Path('/tmp')/(sys.argv[1]+'.txt')
-    try:q=file.read_text().strip()
-    finally:file.unlink(missing_ok=True)
+    if len(sys.argv)==1:
+        q=sys.stdin.buffer.read(4097).decode('utf-8').strip()
+    else:
+        # Support the previous API during the rolling deployment.
+        if not re.fullmatch(r'[a-f0-9]{32}',sys.argv[1]):raise ValueError('request')
+        file=Path('/tmp')/(sys.argv[1]+'.txt')
+        try:q=file.read_text().strip()
+        finally:file.unlink(missing_ok=True)
     assert 4<=len(q)<=550 and not re.search('[<>|]',q)
     os.chdir(root)
-    lock=open('request.lock','a')
-    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    except BlockingIOError:return respond(dict(error='busy'))
+    with open('request.lock','a') as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return respond(dict(error='busy'))
+        return run_locked(q)
+
+def run_locked(q):
     wait=reserve(Path('starts.json'),int(time.time()))
     if wait:return respond(dict(error='capacity',retry=wait))
     cfg=json.loads(Path('edition.json').read_text())
@@ -52,7 +60,11 @@ def main():
                 request=urllib.request.Request(host+'/completion',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
                 with urllib.request.urlopen(request,timeout=108) as response:r=json.load(response)
                 text=r['content'].strip()
-                if good(text) and r.get('stop_type')!='limit':return respond(dict(answer=text,revision=cfg['revision']))
+                if good(text) and r.get('stop_type')!='limit':
+                    try:record(q)
+                    except (OSError,ValueError,TypeError,AttributeError):
+                        print('Topic counter unavailable',file=sys.stderr)
+                    return respond(dict(answer=text,revision=cfg['revision']))
             respond(dict(error='format'))
         finally:
             p.terminate()

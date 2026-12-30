@@ -26,7 +26,7 @@ async function run(command, args) {
   console.log(await c.stdout())
 }
 async function sync() {
-  const files = [['answer.py','answer.py'],['../adapter.py','adapter.py'],
+  const files = [['topics.py','topics.py'],['answer.py','answer.py'],['../adapter.py','adapter.py'],
                  ['../edition.json','new.json'],['sync.py','sync.py']]
   await vm.writeFiles(await Promise.all(files.map(async ([src,dst])=>({
     path:'counsel/'+dst,content:await readFile(src)
