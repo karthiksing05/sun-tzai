@@ -2,7 +2,7 @@
 from huggingface_hub import HfApi,CommitOperationCopy,CommitOperationAdd
 from pathlib import Path
 import json,hashlib
-slug='syn-tzu'
+slug='the-art-of-when'
 repo='karthiksing05/'+slug
 h=HfApi()
 import sys

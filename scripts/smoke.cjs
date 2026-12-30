@@ -6,7 +6,7 @@ const {chromium}=require('playwright-core');
  const downloads=[]
  p.on('pageerror',err=>console.log('ERROR',err.message))
  p.on('response',r=>{if(r.url().includes('api/ask'))console.log('API',r.status());if(/gguf|safetensors|wllama/.test(r.url()))downloads.push(r.url())})
- await p.goto('https://karthiksing05-syn-tzu.static.hf.space/?v='+Date.now(),{timeout:50000})
+ await p.goto('https://karthiksing05-the-art-of-when.static.hf.space/?v='+Date.now(),{timeout:50000})
  await p.locator('.tiles button').first().waitFor({timeout:18000})
  console.log('title',await p.title(),await p.locator('#status').textContent())
  await p.screenshot({path:'work/cloud.png',fullPage:true})

@@ -5,7 +5,7 @@ from huggingface_hub import HfApi
 
 root = Path("release/space")
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("repo", help="Existing static Space in your account, e.g. username/syn-tzu")
+p.add_argument("repo", help="Existing static Space in your account, e.g. username/the-art-of-when")
 p.add_argument("--publish", action="store_true", help="Commit the listed files to the Space")
 args = p.parse_args()
 names = subprocess.check_output(["git", "ls-files", "-z", str(root)]).decode().strip("\0").split("\0")
@@ -25,4 +25,4 @@ if args.publish:
     if current.id != args.repo or current.sdk != "static":
         p.error("Expected a static Space at the given repository ID.")
     print(api.upload_folder(repo_id=args.repo,repo_type="space",folder_path=root,allow_patterns=paths,
-          parent_commit=current.sha,commit_message="Publish Syn Tzu from GitHub source"))
+          parent_commit=current.sha,commit_message="Publish The Art of When from GitHub source"))

@@ -6,7 +6,7 @@ def build(repo,output,revision,transfer=False,calibrated=False):
         item=dict(cell_type=kind,metadata={},source=source.strip().splitlines(keepends=True))
         if kind=='code':item.update(execution_count=None,outputs=[])
         cells.append(item)
-    add('markdown',"""# Syn Tzu
+    add('markdown',"""# The Art of When
 
 Ask about a decision, an argument or a change of course. This adapted Gemma 4 E4B writes a fresh response. The writing is a modern imitation of the English style of *The Art of War*. It can also reproduce passages. Do not attribute a generated response to Sun Tzu.
 
@@ -33,7 +33,7 @@ print(ask(question))""")
 - I want to be generous without being taken for granted. What should I do?
 - My friend and I are both waiting for the other to apologize. Should I go first?
 
-The model generates the answer directly from your question with a short style instruction. No book or examples are loaded at inference. It retries a malformed answer up to three times. [GitHub](https://github.com/karthiksing05/syn-tzu) · [Space](https://huggingface.co/spaces/karthiksing05/syn-tzu) · [Data and training](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Model](https://huggingface.co/"""+repo+")")
+The model generates the answer directly from your question with a short style instruction. No book or examples are loaded at inference. It retries a malformed answer up to three times. [GitHub](https://github.com/karthiksing05/the-art-of-when) · [Space](https://huggingface.co/spaces/karthiksing05/the-art-of-when) · [Data and training](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Model](https://huggingface.co/"""+repo+")")
     bundle=dict(nbformat=4,nbformat_minor=0,cells=cells,metadata=dict(accelerator='GPU',kernelspec=dict(display_name='Python 3',language='python',name='python3')))
     Path(output).write_text(json.dumps(bundle,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':build(*sys.argv[1:])

@@ -107,7 +107,7 @@ The separate `transfer_test` configuration contains 8 validation and 24 held-out
 ## Where the writing comes from""")
 card=card.replace('touch runs/voice-prepared.ok\npython -u persona/run.py','touch runs/voice-prepared.ok runs/voice-transfer.ok\npython -u persona/sequence.py\npython -u persona/calibrate.py').replace('Omit the marker','Omit the markers').replace('Use the default `advice` configuration for the persona dataset.','Use `advice` for the initial supervised stage and `principles` for the transfer stage.')
 if Path('reports/voice-final-review.md').exists():
-    card+='\n## Results\n\n[GitHub](https://github.com/karthiksing05/syn-tzu) · [Space](https://huggingface.co/spaces/karthiksing05/syn-tzu) · [Selected model and GPU demo](https://huggingface.co/karthiksing05/syn-tzu) · [First supervised model](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-persona-sft) · [Qualitative review](suite/reports/voice-final-review.md)\n'
+    card+='\n## Results\n\n[GitHub](https://github.com/karthiksing05/the-art-of-when) · [Space](https://huggingface.co/spaces/karthiksing05/the-art-of-when) · [Selected model and GPU demo](https://huggingface.co/karthiksing05/the-art-of-when) · [First supervised model](https://huggingface.co/karthiksing05/art-of-war-gemma-4-e4b-persona-sft) · [Qualitative review](suite/reports/voice-final-review.md)\n'
 (out/'README.md').write_text(card)
 for f in out.rglob('*'):
     assert not any(t in f.name for t in ('voice_notes','voice_generations','voice_transfer_raw','voice_transfer_notes','resume.pt','__pycache__','.DS_Store')), f
