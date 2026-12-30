@@ -2,7 +2,7 @@
 from huggingface_hub import HfApi,CommitOperationCopy,CommitOperationAdd
 from pathlib import Path
 import json,hashlib
-slug='sun-tzai'
+slug='Tzu-1.0'
 repo='karthiksing05/'+slug
 h=HfApi()
 import sys

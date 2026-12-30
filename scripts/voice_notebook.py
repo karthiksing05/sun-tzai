@@ -6,7 +6,7 @@ def build(repo,output,revision,transfer=False,calibrated=False):
         item=dict(cell_type=kind,metadata={},source=source.strip().splitlines(keepends=True))
         if kind=='code':item.update(execution_count=None,outputs=[])
         cells.append(item)
-    add('markdown',"""# Sun TzAI
+    add('markdown',"""# Tzu-1.0 · Sun TzAI
 
 Ask about a decision, an argument or a change of course. This adapted Gemma 4 E4B writes a fresh response. The writing is a modern imitation of the English style of *The Art of War*. It can also reproduce passages. Do not attribute a generated response to Sun Tzu.
 

@@ -1,8 +1,8 @@
 # Sun TzAI
 
-[Ask Sun TzAI](https://huggingface.co/spaces/karthiksing05/sun-tzai)  ·  [Model and checkpoints](https://huggingface.co/karthiksing05/sun-tzai)  ·  [Dataset and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona)  ·  [Open in Colab](https://colab.research.google.com/github/karthiksing05/sun-tzai/blob/main/demo.ipynb)  ·  [GitHub](https://github.com/karthiksing05/sun-tzai)
+[Ask Sun TzAI](https://huggingface.co/spaces/karthiksing05/sun-tzai)  ·  [Tzu-1.0 and checkpoints](https://huggingface.co/karthiksing05/Tzu-1.0)  ·  [Dataset and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona)  ·  [Open in Colab](https://colab.research.google.com/github/karthiksing05/sun-tzai/blob/main/demo.ipynb)  ·  [GitHub](https://github.com/karthiksing05/sun-tzai)
 
-Sun TzAI is a Gemma 4 E4B adapter trained to offer strategic advice in the voice of *The Art of War*.
+Sun TzAI is the home of **Tzu-1.0**, a Gemma 4 E4B adapter trained to offer strategic advice in the voice of *The Art of War*.
 
 Bring a dilemma with as much detail as you like. The model finds the choice beneath those details and expresses it in a few lines of counsel. Can a person facing the same choice in another walk of life use the very same words? Would a change in one important fact lead to different counsel?
 

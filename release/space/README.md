@@ -6,7 +6,7 @@ colorTo: gray
 sdk: static
 app_file: index.html
 models:
-- karthiksing05/sun-tzai
+- karthiksing05/Tzu-1.0
 - karthiksing05/art-of-war-gemma-4-e4b-persona-sft
 - unsloth/gemma-4-E4B-it-GGUF
 datasets:
@@ -23,6 +23,6 @@ Hugging Face serves the interface. An API on Vercel forwards each new question t
 
 Questions are sent to Vercel for inference. The application has no account system, chat history or conversation database. Each request is independent. The sample gallery contains selected, unedited model responses from evaluation. [examples.json](examples.json) records the evaluation file and one-based line for each. Live answers are generated without verse retrieval, then checked for framing. A malformed response can trigger up to two retries.
 
-[GitHub](https://github.com/karthiksing05/sun-tzai) · [Model](https://huggingface.co/karthiksing05/sun-tzai) · [Data and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Checkpoint and instruction](edition.json) · [Inference code](server)
+[GitHub](https://github.com/karthiksing05/sun-tzai) · [Tzu-1.0](https://huggingface.co/karthiksing05/Tzu-1.0) · [Data and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Checkpoint and instruction](edition.json) · [Inference code](server)
 
 The [deployed revision](edition.json) currently uses the supervised adapter while the final delivery settings are evaluated. The runtime uses a pinned Q4_K_M GGUF base and the LoRA in full precision. The adapter converter verifies the expected architecture and all 72 tensors. The browser receives only the answer and model revision. The 4-bit hosted model can differ from NF4 training and evaluation on Colab.

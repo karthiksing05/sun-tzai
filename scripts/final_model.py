@@ -3,7 +3,7 @@ import sys,json,shutil,hashlib,struct,collections
 from pathlib import Path
 import numpy as np
 from voice_notebook import build
-repo='karthiksing05/sun-tzai'
+repo='karthiksing05/Tzu-1.0'
 revision=Path('work/art-of-war-persona.verified').read_text().strip()
 assert len(revision)==40
 src=Path('work/checkpoints')
@@ -92,7 +92,7 @@ tags:
 - grpo
 - creative-writing
 ---
-# Sun TzAI · The Art of War
+# Tzu-1.0 · The Art of War
 
 Ask a detailed question about an everyday choice. The model aims to give a brief principle that also works in another walk of life. It composes new lines in a voice inspired by Lionel Giles's English translation of *The Art of War*. Treat outputs as contemporary imitations. Never attribute them to the historical author.
 

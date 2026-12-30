@@ -91,7 +91,7 @@ tags:
 ---
 # Sun TzAI · Original strategic counsel
 
-[Model](https://huggingface.co/karthiksing05/sun-tzai) · [Live Space](https://huggingface.co/spaces/karthiksing05/sun-tzai) · [GitHub](https://github.com/karthiksing05/sun-tzai)
+[Tzu-1.0](https://huggingface.co/karthiksing05/Tzu-1.0) · [Live Space](https://huggingface.co/spaces/karthiksing05/sun-tzai) · [GitHub](https://github.com/karthiksing05/sun-tzai)
 
 Everyday questions with **{n:,} final answers** for generative persona training. A reader asks for help making a choice. The answer uses compact strategic language, often with an image, a consequence and a concrete action. The task requires the student to write an answer to an unfamiliar dilemma without a list of verses.
 

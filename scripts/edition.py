@@ -6,7 +6,7 @@ from principles import GENERAL
 from adapter import export
 stage=sys.argv[1]
 assert stage in ('sft','grpo')
-slug='sun-tzai' if stage=='grpo' else 'art-of-war-gemma-4-e4b-persona-sft'
+slug='Tzu-1.0' if stage=='grpo' else 'art-of-war-gemma-4-e4b-persona-sft'
 model=Path('release/persona-'+stage)
 rev=Path('work/'+slug+'.verified').read_text().strip()
 sha=json.loads(Path('work/trained-sha.json').read_text())[json.loads(Path('work/checkpoints/runs/voice-delivery.json').read_text())['source']] if stage=='grpo' else json.loads(Path('work/art-of-war-gemma-4-e4b-persona-sft.manifest').read_text())['adapter_model.safetensors']
