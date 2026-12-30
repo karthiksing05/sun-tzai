@@ -53,3 +53,6 @@ node_modules/
 !/data/voice_transfer_pairs.jsonl
 !/data/voice_transfer_scores.jsonl
 !/data/voice_validation.jsonl
+!/data/editorial.jsonl
+!/reports/mlx-broad.jsonl
+!/data/voice_revisions.txt

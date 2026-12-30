@@ -1,6 +1,6 @@
 # Community question credits
 
-The question title or prompt was taken from an answered public thread. We paired it with new candidate replies from the public-domain Giles translation. Some prompts were shortened or reframed as everyday decisions, as marked below. We omit original replies. The original authors have not endorsed these changes. The [machine-readable credits](suite/data/community.jsonl) preserve the originals, stable IDs and modifications.
+The question title or prompt was taken from an answered public thread. We paired it with new candidate replies from the public-domain Giles translation. Some prompts were shortened or reframed as everyday decisions, as marked below. We omit original replies. The original authors have not endorsed these changes. The [machine-readable credits](data/community.jsonl) preserve the originals, stable IDs and modifications.
 
 Stack Exchange prompts and adaptations are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). OpenAssistant prompts come from the [OASST1 release](https://huggingface.co/datasets/OpenAssistant/oasst1) under [Apache 2.0](OASST-LICENSE.txt). These source licenses apply to their respective contributions.
 

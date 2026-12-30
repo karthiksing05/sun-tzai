@@ -56,7 +56,8 @@ for part in ['rl','validation','test']:
     assert not seen&{tuple(words(x['question'])) for x in panel}
     seen.update(tuple(words(x['question'])) for x in panel)
     write('prompts/'+part+'.jsonl',panel)
-for f in ['ATTRIBUTION.md','OASST-LICENSE.txt']:copy(f,f)
+copy('OASST-LICENSE.txt','OASST-LICENSE.txt')
+(out/'ATTRIBUTION.md').write_text(Path('ATTRIBUTION.md').read_text().replace('](data/community.jsonl)','](suite/data/community.jsonl)'))
 for f in ['README.md','requirements.txt','reports/voice-teacher-review.md','data/community.jsonl','data/train.jsonl','data/test.jsonl','data/validation.jsonl','data/rl.jsonl','data/field.jsonl','data/verses.json','data/voice_fresh.txt']:
     copy(f,'suite/'+f)
 for f in ['engine','generate','prepare','scope','setup_teacher','train','voice','policy','source']:
@@ -67,7 +68,7 @@ for name in ['voice_controls','voice_control_scores','voice_teacher_scores','voi
 card=f"""---
 language:
 - en
-pretty_name: The Art of War · Original strategic counsel
+pretty_name: Syn Tzu · Original strategic counsel
 configs:
 - config_name: advice
   default: true
@@ -88,7 +89,9 @@ tags:
 - sun-tzu
 - conversational
 ---
-# The Art of War · Original strategic counsel
+# Syn Tzu · Original strategic counsel
+
+[Model](https://huggingface.co/karthiksing05/syn-tzu) · [Live Space](https://huggingface.co/spaces/karthiksing05/syn-tzu) · [GitHub](https://github.com/karthiksing05/syn-tzu)
 
 Everyday questions with **{n:,} final answers** for generative persona training. A reader asks for help making a choice. The answer uses compact strategic language, often with an image, a consequence and a concrete action. The task requires the student to write an answer to an unfamiliar dilemma without a list of verses.
 
