@@ -1,0 +1,56 @@
+[
+  {
+    "question": "My friend disappointed me for the first time. Should I end the friendship?",
+    "answer": "A small fault may be forgiven; a repeated one may demand a parting.",
+    "checkpoint": "abstract2-bridge",
+    "row": 5
+  },
+  {
+    "question": "My brother has tried every approach he knows and asks me to show him where he went wrong. Should I step in?",
+    "answer": "A man who has exhausted his own means requires a guide, not a master.",
+    "checkpoint": "abstract2-bridge",
+    "row": 21
+  },
+  {
+    "question": "Everyone expects me to play another set, but the musicians are exhausted. Should I insist?",
+    "answer": "When the vessel is empty, do not demand more.",
+    "checkpoint": "abstract2-bridge",
+    "row": 10
+  },
+  {
+    "question": "I want to address a colleague's repeated remarks after thinking calmly about them for several days. Is now the time?",
+    "answer": "A small grievance kept in a corner will fester into a wound. Address it when the air is clear and the other man is ready to hear it.",
+    "checkpoint": "abstract2-bridge",
+    "row": 24
+  },
+  {
+    "question": "When everyone in our house tries to make plans at once, nobody can tell what we agreed. Should I talk over them?",
+    "answer": "Let the first voice be heard. To interrupt is to claim the ground already held by another.",
+    "checkpoint": "abstract2-bridge",
+    "row": 2
+  },
+  {
+    "question": "Everyone in the group misunderstood my instruction and is about to follow it. Should I explain in front of the group?",
+    "answer": "Correct the error before the first step is taken.",
+    "checkpoint": "abstract2-bridge",
+    "row": 15
+  },
+  {
+    "question": "How do I manage my energy without losing my momentum?",
+    "answer": "Do not exhaust the well before the harvest. Rest the mind in short intervals to preserve the strength of the stride. A steady pace outlasts a sudden sprint.",
+    "checkpoint": "sft2-validation",
+    "row": 42
+  },
+  {
+    "question": "Can a limited set of colors still allow me to paint a vast variety of landscapes?",
+    "answer": "Master the few hues. A single brushstroke of earth and sky will carry the weight of a thousand pigments.",
+    "checkpoint": "sft2-validation",
+    "row": 36
+  },
+  {
+    "question": "How should I act when everything feels out of control?",
+    "answer": "Do not strike at the storm. Wait for the clouds to part. Observe the shifting winds. When the path clears, move with quiet purpose.",
+    "checkpoint": "sft2-validation",
+    "row": 6
+  }
+]

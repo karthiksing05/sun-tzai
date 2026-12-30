@@ -1,0 +1,52 @@
+1.9,10.24,9.45|Who should I trust to lead us?
+1.17,6.28,6.31,6.32|Things have changed since I made my plans. Should I stick to them?
+1.26,4.15,12.16,7.21|How much should I figure out before I commit?
+1.16,1.17,8.3|Should I always follow good advice to the letter?
+2.3,2.2,2.19,2.5|We keep working on this and getting nowhere. What's it costing us?
+2.6,3.2,7.36|Our argument has gone on for ages. Can either of us still win?
+2.19,12.15|I keep confusing being busy with making progress. What should I aim for?
+2.5,2.19,7.6|I'm afraid to rush, but I can't go on forever. What matters most?
+3.2,7.36|Can I get what I want without turning this into a fight?
+3.17,12.17,12.19|How do I choose which disagreements to get involved in?
+3.17,5.21,9.45|I trust them but keep taking over. How do I let them do their best?
+3.18,6.24,10.31|I know who I'm up against. What am I forgetting?
+4.1,4.2,4.14,4.15|How do I give myself a chance without risking everything?
+4.11,4.12,4.9,4.10|If nobody notices how easy I make it look, am I doing it wrong?
+4.15,4.1,1.26,12.16|Should I commit now and figure out how to succeed later?
+4.4,10.22|I know exactly what to do. Why can't I do it?
+5.1,5.2,5.21|How can I handle more responsibility without doing everything myself?
+5.7,5.8,5.9,5.10,5.11|How do I keep coming up with ideas when I have so little to work with?
+5.21,11.22,11.33|How can we stop relying on the same person to save us?
+5.15,7.17|I've done the work. How do I go from getting ready to actually acting?
+6.1,7.31|I'm always scrambling to catch up. What can I do differently?
+6.17,6.18,11.22|I say yes to everything and end up doing nothing well. What gives?
+6.27,4.4,6.28|I do the same things successful people do. Why doesn't it work for me?
+6.28,6.31,6.32,1.17|Should I try what worked last time even though this feels different?
+7.21,12.18,12.20|I'm tempted to respond before I've had time to think. Should I?
+7.28,7.31|I have more energy at certain times. When should I do the hardest things?
+7.30,11.35|How should I carry myself when everyone around me is panicking?
+7.36,3.2|How can I stand my ground and still let someone save face?
+8.7,8.8|This could be wonderful for me, but I'd be giving something up. How do I decide?
+8.9,7.3|How do I make something good come out of a setback?
+8.11,4.1,4.2|Everything seems fine. Should I still prepare for trouble?
+8.3,10.23,10.24|Do I have to go along with a decision I know is wrong?
+9.43,9.45,10.26|Can I be kind without letting people walk all over me?
+9.44,9.45|Sometimes I enforce a boundary and sometimes I don't. Why does nobody respect it?
+9.35,9.33|People seem fine with me but complain behind my back. What am I missing?
+9.41,3.18,6.24|I'm sure I can do better than them. Can I afford to take it easy?
+10.18,5.1,9.44|Everybody thinks someone else is responsible. What should I change?
+10.24,12.18|Should I let my pride get in the way of what's best for everyone?
+10.25,9.45,9.43|How do I earn the loyalty of the people who count on me?
+10.26,9.43,9.44|I keep making exceptions and now no one listens. Where did I go wrong?
+11.22,5.21,7.8|We're worn out but could push a little longer. How much should I ask of everyone?
+11.30,7.2|Can people who don't get along learn to work together when it matters?
+11.52,7.14,7.13|Should I ask for help when I'm new to something or find my own way?
+11.33,5.21,3.15|How do I make room for people with different strengths?
+12.18,12.20,7.21|I only want to prove them wrong because they embarrassed me. Is that a good reason?
+12.20,12.18,7.21|Should I make a lasting decision while I'm angry?
+12.17,12.19,3.17|I can't see what I'd gain from getting involved. Should I stay out of it?
+12.16,1.26,4.15|My goal is still far away. When should I start preparing?
+13.6,7.12,11.52|How can I learn what other people intend instead of guessing?
+13.5,13.6|Can I trust my instincts about what someone else will do?
+13.4,1.26,12.16|How do some people seem to stay ahead of problems?
+13.4,13.6,7.12,3.18|Before I put my trust in someone, what should I try to find out?
