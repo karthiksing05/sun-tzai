@@ -7,7 +7,6 @@ sdk: static
 app_file: index.html
 models:
 - karthiksing05/Tzu-1.0
-- karthiksing05/art-of-war-gemma-4-e4b-persona-sft
 - unsloth/gemma-4-E4B-it-GGUF
 datasets:
 - karthiksing05/art-of-war-persona
@@ -25,4 +24,4 @@ Questions are sent to Vercel for inference. Vercel's firewall limits each IP to 
 
 [GitHub](https://github.com/karthiksing05/sun-tzai) · [Tzu-1.0](https://huggingface.co/karthiksing05/Tzu-1.0) · [Data and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Checkpoint and instruction](edition.json) · [Inference code](server)
 
-The [deployed revision](edition.json) currently uses the supervised adapter while the final delivery settings are evaluated. The runtime uses a pinned Q4_K_M GGUF base and the LoRA in full precision. The adapter converter verifies the expected architecture and all 72 tensors. The browser receives only the answer and model revision. The 4-bit hosted model can differ from NF4 training and evaluation on Colab.
+The [deployed revision](edition.json) uses the second supervised epoch selected on validation. This checkpoint was trained before the transfer and GRPO experiments. The [blind review](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) includes successes and failures from all three finalists. The runtime uses a pinned Q4_K_M GGUF base and the LoRA in full precision. The adapter converter verifies the expected architecture and all 72 tensors. The browser receives only the answer and model revision. The 4-bit hosted model can differ from NF4 training and evaluation on Colab.

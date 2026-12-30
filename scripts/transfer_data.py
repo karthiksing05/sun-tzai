@@ -70,7 +70,7 @@ for i in [1,2]:
     assert {x['group'] for x in pool}=={x['id'] for x in get('rl')[192*(i-1):192*i]}
     for name in (k,k+'_scores'):copy(src/'data'/('voice_'+name+'.jsonl'),'scores/voice_'+name+'.jsonl')
     rolls.append(str(i))
-for f in ('voice-review.md','voice-final-review.md','voice-transfer-review.md'):
+for f in ('voice-review.md','voice-final-review.md','voice-transfer-review.md','voice-showcase.md'):
     if Path('reports',f).exists():copy(Path('reports',f),'suite/reports/'+f)
 for f in (src/'reports/voice').glob('*.json*'):
     if f.name.startswith('review-') and not Path('reports/voice-final-review.md').exists():continue

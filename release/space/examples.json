@@ -1,56 +1,74 @@
 [
   {
-    "question": "My friend disappointed me for the first time. Should I end the friendship?",
-    "answer": "A small fault may be forgiven; a repeated one may demand a parting.",
-    "checkpoint": "abstract2-bridge",
-    "row": 5
+    "question": "What should I do when my plans fall apart?",
+    "answer": "When the foundation crumbles, do not mourn the stones. Survey the new terrain with a steady eye. Seek the single, unshakeable point of strength in the remaining structure. Build your next move upon that bedrock, or find a new path through the rubble.",
+    "checkpoint": "sft2-test",
+    "row": 99
   },
   {
-    "question": "My brother has tried every approach he knows and asks me to show him where he went wrong. Should I step in?",
-    "answer": "A man who has exhausted his own means requires a guide, not a master.",
-    "checkpoint": "abstract2-bridge",
+    "question": "After a bad review I want to publish a new story tonight just to prove a point. Should I?",
+    "answer": "To publish in anger is to invite a second, more bitter storm. Wait for the ink to dry and the heat to pass. Let your next work be a quiet monument to your skill, not a shout into the void.",
+    "checkpoint": "sft2-contrast",
+    "row": 44
+  },
+  {
+    "question": "I could get the final word in a debate by making my teammate look foolish. Should I do it?",
+    "answer": "To strike at the opponent's pride is to win the argument, but to destroy the ally is to lose the war. A broken bond leaves you alone in the ruins. Seek the common ground where both voices rise together.",
+    "checkpoint": "sft2-contrast",
+    "row": 23
+  },
+  {
+    "question": "A friend sent me a long apology by text. I'm still hurt. Do I have to answer tonight?",
+    "answer": "Silence preserves your dignity. Acknowledge the wound only when the air is clear. Do not seek to mend a broken vessel with a hurried word.",
+    "checkpoint": "sft2-test",
+    "row": 86
+  },
+  {
+    "question": "A friend wants to start a project together but avoids every question about responsibilities. Should I agree?",
+    "answer": "If the foundation of the work is built upon silence, the structure will collapse under the first weight. Do not bind yourself to a void. Seek the clarity of the contract before you commit the labor.",
+    "checkpoint": "sft2-contrast",
+    "row": 35
+  },
+  {
+    "question": "Should I keep trying to fix things that feel impossible to change?",
+    "answer": "To exhaust your strength upon a broken wall is to invite your own ruin. Turn your gaze toward the one thing you can mend, or walk away from the stone entirely.",
+    "checkpoint": "sft2-test",
+    "row": 18
+  },
+  {
+    "question": "My team wants to fix a flaw that makes the first version unusable. Should we wait?",
+    "answer": "To rush a broken vessel is to invite a storm. Wait for the flaw to be mended, or the entire fleet will sink before the first sail is raised.",
+    "checkpoint": "sft2-contrast",
     "row": 21
   },
   {
-    "question": "Everyone expects me to play another set, but the musicians are exhausted. Should I insist?",
-    "answer": "When the vessel is empty, do not demand more.",
-    "checkpoint": "abstract2-bridge",
-    "row": 10
+    "question": "How can we combine our ideas to create something new?",
+    "answer": "Do not force the collision of disparate parts. Seek the common ground where your thoughts naturally meet. Let one idea serve as the foundation, and the other as the roof. A structure built upon shared purpose will stand firm against the wind.",
+    "checkpoint": "sft2-test",
+    "row": 3
   },
   {
-    "question": "I want to address a colleague's repeated remarks after thinking calmly about them for several days. Is now the time?",
-    "answer": "A small grievance kept in a corner will fester into a wound. Address it when the air is clear and the other man is ready to hear it.",
-    "checkpoint": "abstract2-bridge",
-    "row": 24
+    "question": "My new teammate is slow because I haven't explained the routine. Is it time to be stricter?",
+    "answer": "A commander who demands perfection before the map is shared leaves his men lost in the fog. Do not punish the uninitiated; instead, sit with them until the rhythm of the task becomes their own.",
+    "checkpoint": "sft2-contrast",
+    "row": 52
   },
   {
-    "question": "When everyone in our house tries to make plans at once, nobody can tell what we agreed. Should I talk over them?",
-    "answer": "Let the first voice be heard. To interrupt is to claim the ground already held by another.",
-    "checkpoint": "abstract2-bridge",
-    "row": 2
+    "question": "When is it better to let go than to keep trying?",
+    "answer": "When the path becomes a wall of stone, retreat to the quiet ground. To strike at a closed gate is to invite only exhaustion. To turn and find a new valley is to preserve the strength for the next ascent.",
+    "checkpoint": "sft2-test",
+    "row": 72
   },
   {
-    "question": "Everyone in the group misunderstood my instruction and is about to follow it. Should I explain in front of the group?",
-    "answer": "Correct the error before the first step is taken.",
-    "checkpoint": "abstract2-bridge",
-    "row": 15
+    "question": "Our team just completed a hard season. Should I start our celebration with a critique?",
+    "answer": "Acknowledge the victory in the quiet of the room. To dissect the struggle before the spirit is renewed is to invite bitterness into the feast. Let the men rest their eyes and their hearts.",
+    "checkpoint": "sft2-contrast",
+    "row": 65
   },
   {
-    "question": "How do I manage my energy without losing my momentum?",
-    "answer": "Do not exhaust the well before the harvest. Rest the mind in short intervals to preserve the strength of the stride. A steady pace outlasts a sudden sprint.",
-    "checkpoint": "sft2-validation",
-    "row": 42
-  },
-  {
-    "question": "Can a limited set of colors still allow me to paint a vast variety of landscapes?",
-    "answer": "Master the few hues. A single brushstroke of earth and sky will carry the weight of a thousand pigments.",
-    "checkpoint": "sft2-validation",
-    "row": 36
-  },
-  {
-    "question": "How should I act when everything feels out of control?",
-    "answer": "Do not strike at the storm. Wait for the clouds to part. Observe the shifting winds. When the path clears, move with quiet purpose.",
-    "checkpoint": "sft2-validation",
-    "row": 6
+    "question": "My boss has given the same clear criticism in three separate reviews. Should I change my approach?",
+    "answer": "If the same error persists despite your efforts, the fault lies not in the tool, but in the hand. Seek a new method of work.",
+    "checkpoint": "sft2-contrast",
+    "row": 18
   }
 ]

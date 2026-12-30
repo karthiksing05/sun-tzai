@@ -89,6 +89,7 @@ datasets:
 tags:
 - gemma4
 - lora
+- sft
 - grpo
 - creative-writing
 ---
