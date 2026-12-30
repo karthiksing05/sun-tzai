@@ -16,7 +16,7 @@ The [live demo](https://karthiksing05-sun-tzai.static.hf.space/) runs inference 
 
 Tzu-1.0 uses the second epoch of the original supervised run. The later GRPO checkpoints produced some of the most memorable maxims. The supervised checkpoint won the validation comparison, and its advice more often addressed the actual choice. It earned strong ratings on **39 of 104** guided first attempts. The hardest test was changing strategy when one fact changed. Only **3 of 24** families passed both sides of that test.
 
-[Read the blind comparison](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) · [See three unedited replies](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-showcase.md) · [Inspect all grades](https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice)
+[Read the blind comparison](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) · [Live release checks](https://github.com/karthiksing05/sun-tzai/blob/main/release/space/VALIDATION.md) · [See three unedited replies](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-showcase.md) · [Inspect all grades](https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice)
 
 ## Repository guide
 
