@@ -85,10 +85,14 @@ textarea::placeholder{color:#79796e;opacity:1}
 #send:active{transform:translateY(1px)}
 #send:disabled{opacity:.67}
 #error{font-size:14px;color:var(--rust);padding:13px 0 0}
-#status{display:none}
-#status.thinking{display:flex;align-items:center;gap:17px;margin:38px 0 48px;font:italic 24px var(--book);animation:enter .55s var(--ease) both}
-.wheel{border-radius:50%;width:34px;height:34px;background:conic-gradient(from 90deg,#9e331f00,#9e331f80 35%,#9e331f);mask:radial-gradient(closest-side at 47% 51%,transparent 80%,black 84%);animation:turn 2s linear infinite}
+#status{display:none;scroll-margin-bottom:24px}
+#status.thinking{display:flex;align-items:center;gap:17px;margin:34px 0 44px;animation:enter .55s var(--ease) both}
+.wheel{flex:none;border-radius:50%;width:34px;height:34px;background:conic-gradient(from 90deg,#9e331f00,#9e331f80 35%,#9e331f);mask:radial-gradient(closest-side at 47% 51%,transparent 80%,black 84%);animation:turn 2s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
+/* All prompts share one grid cell so longer lines never shift the footer. */
+#message{display:grid;margin-top:5px;font:italic clamp(21px,3vw,25px)/1.2 var(--book)}
+#message span{grid-area:1/1;text-wrap:balance;visibility:hidden;opacity:0;transition:opacity .24s,visibility 0s .24s}
+#message .current{visibility:visible;opacity:1;transition:opacity .46s .24s}
 #examples,#reply{margin:31px 0 43px}
 .example-top{margin-bottom:12px}
 .example-top h2{font-size:26px;letter-spacing:-.025em}
@@ -229,6 +233,8 @@ progress:first-of-type{color:var(--rust)}
  #send{padding:0 15px;gap:12px;min-height:44px;font-size:14px}
  #send svg{width:17px}
  #privacy{font-size:11px;line-height:1.4;max-width:167px;text-wrap:pretty}
+ #status.thinking{align-items:flex-start;gap:13px;margin:26px 0 30px}
+ .wheel{width:28px;height:28px;margin-top:8px}
  #examples,#reply{margin:23px 0 26px}
  .example-top h2{font-size:23px}.example-top{margin-bottom:7px}
  #more,.answer-actions button,#show{font-size:12px}

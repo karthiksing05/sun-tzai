@@ -14,16 +14,30 @@ short_description: Everyday decisions in the voice of Sun Tzu
 ---
 # Sun TzAI
 
-[Ask a question](https://karthiksing05-sun-tzai.static.hf.space/) or open one of the recorded replies. No local model download or login is needed.
+[Ask Tzu-1.0 a question](https://karthiksing05-sun-tzai.static.hf.space/) or read an example. You can use the site without an account or a model download.
 
-The four tabs cover **Counsel**, **Training**, **Hyperparameters** and **Evaluation**. Use the arrow keys when a tab is focused. Submit with Control or Command and Enter. The display honors reduced motion and includes a pause control. See the [illustration notes](assets/ART.md) for the desktop and phone compositions.
+Tzu-1.0 writes advice in the style of Lionel Giles’s English translation of *The Art of War*. Treat its replies as new writing. The model can misread your situation or give poor advice. Keep high-stakes decisions and private details out of your questions.
 
-The model writes original strategic advice for everyday choices. It draws on the cadence of Lionel Giles's English translation of *The Art of War*. Do not attribute generated lines to the historical author. Treat them as creative writing. The model can be confidently wrong. Avoid high-stakes uses and personal or confidential details.
+## Using the site
 
-Hugging Face serves the interface. An API on Vercel forwards each new question to a single CPU Sandbox running Gemma 4 E4B and the selected LoRA. It starts on demand and shuts down automatically. Allow time for a cold start. Capacity is limited by [Hobby quotas](https://vercel.com/docs/sandbox/pricing). When the model is occupied or the quota is exhausted, recorded examples remain available.
+Use the arrow keys to move between **Counsel**, **Training**, **Hyperparameters** and **Evaluation**. Press Control or Command with Enter to send your question.
 
-Questions are sent to Vercel for inference. Vercel's firewall limits each IP to five submissions per ten minutes. The shared CPU accepts one job at a time and up to twelve starts in a rolling hour. Its capacity file records only the most recent start times. The application has no account system, chat history or conversation database. Each request is independent. After a successful answer, a simple keyword classifier increments one daily topic total. The counter stores no questions, responses or visitor identifiers. The sample gallery contains selected, unedited model responses from evaluation. [examples.json](examples.json) records the evaluation file and one-based line for each. Live answers are generated without verse retrieval, then checked for framing. A malformed response can trigger up to two retries. The page reveals the complete checked answer word by word. Choose **Show full answer** to skip the effect.
+While you wait, the page shows one of eight short questions. It changes every six seconds. Everyone sees the same prompts. Choose **Pause motion** to keep one in place. The site also follows your device’s reduced motion setting. See the [illustration notes](assets/ART.md) for the desktop and phone artwork.
+
+The model writes a fresh reply each time. The server checks the full answer for unwanted introductions and incomplete sentences. It can retry twice. The page then reveals the answer word by word. Choose **Show full answer** to read it all at once.
+
+## Capacity and privacy
+
+Hugging Face hosts the page. Your browser sends your question to a CPU Sandbox on Vercel. The server starts on demand and shuts down automatically, so the first answer can take longer.
+
+Vercel’s firewall allows five submissions per IP address every ten minutes. The shared CPU handles one question at a time and starts up to twelve jobs in a rolling hour. It keeps only the most recent start times for this limit. If the server gets busy or reaches its [Hobby quota](https://vercel.com/docs/sandbox/pricing), you can still read examples. We took those replies straight from the evaluation runs. The [source list](examples.json) gives the file and line for each one.
+
+The app keeps no chat history. After each successful reply, a keyword match assigns the question to a broad topic. We count daily totals by topic. The counter stores no questions, answers or visitor identifiers.
+
+## Model and tests
 
 [GitHub](https://github.com/karthiksing05/sun-tzai) · [Tzu-1.0](https://huggingface.co/karthiksing05/Tzu-1.0) · [Data and evaluations](https://huggingface.co/datasets/karthiksing05/art-of-war-persona) · [Checkpoint and instruction](edition.json) · [Inference code](server) · [Release checks](VALIDATION.md)
 
-The [deployed revision](edition.json) uses the second supervised epoch selected on validation. This checkpoint was trained before the transfer and GRPO experiments. The [blind review](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) includes successes and failures from all three finalists. The runtime uses a pinned Q4_K_M GGUF base and the LoRA in full precision. The adapter converter verifies the expected architecture and all 72 tensors. The browser receives only the answer and model revision. The 4-bit hosted model can differ from NF4 training and evaluation on Colab.
+We chose the [second epoch of our first supervised run](edition.json) after comparing validation scores. We trained this version before the transfer and GRPO experiments. The [blind review](https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md) compares replies from all three finalists.
+
+The server runs Gemma 4 E4B in Q4_K_M GGUF format with the full-precision LoRA adapter. The converter checks the architecture and all 72 adapter tensors. The server returns just the answer and model revision. We used NF4 on Colab, so the site may give different answers.

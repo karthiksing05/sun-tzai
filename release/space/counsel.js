@@ -5,6 +5,44 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let busy = false, examples = [], offset = 0, attempts = [], retryAt = 0
 let savedDraft = null, finishTimer, copyTimer
 const noMotion = () => reduced.matches || document.body.classList.contains('no-motion')
+const prompts = [
+  'What would change your mind?',
+  'What do you risk by waiting?',
+  'Which choice could you undo?',
+  'Who else bears the cost?',
+  'What do you want to protect?',
+  'What could you try before you commit?',
+  'Whose advice would you trust?',
+  'What can you decide today?'
+]
+let nextPrompt = 0
+
+function startWaiting() {
+  // Only announce the wait once. The prompts belong to the page, not the reply.
+  el('progress').textContent='Tzu-1.0 is writing your reply.'
+  const lines=prompts.map(text=>{
+    const line=document.createElement('span')
+    line.textContent=text
+    return line
+  })
+  function advance(){
+    lines.forEach((line,i)=>line.classList.toggle('current',i===nextPrompt))
+    nextPrompt=(nextPrompt+1)%lines.length
+  }
+  advance()
+  el('message').replaceChildren(...lines)
+  el('status').classList.add('thinking')
+  el('status').scrollIntoView({block:'nearest',behavior:noMotion()?'instant':'smooth'})
+  const timer=setInterval(()=>{
+    if(!noMotion() && !document.hidden && !el('counsel').hidden) advance()
+  },6000)
+  return ()=>{
+    clearInterval(timer)
+    el('status').classList.remove('thinking')
+    el('message').replaceChildren()
+    el('progress').textContent=''
+  }
+}
 
 function positionLine() {
   const current = tabs.find(t => t.ariaSelected === 'true')
@@ -170,7 +208,7 @@ el('form').onsubmit=e=>{
  e.preventDefault();if(busy)return
  savedDraft=null
  change()
- if(q.value.trim().length<4||!/\p{L}/u.test(q.value)||/(\S)\1{24}/u.test(q.value)||/[<>|\x00-\x08]/.test(q.value)){fail('Please enter your question in plain text.');return}
+ if(q.value.trim().length<4||!/\p{L}/u.test(q.value)||/(\S)\1{24}/u.test(q.value)||/[<>|\x00-\x08]/.test(q.value)){fail('Write your question in plain text.');return}
  const now=Date.now()
  attempts=attempts.filter(t=>t>now-600000)
  if(attempts.length>=5)retryAt=Math.max(retryAt,attempts[0]+600000)
@@ -181,39 +219,39 @@ el('form').onsubmit=e=>{
 function waitMessage(seconds){
  const amount=Math.ceil(seconds>60?seconds/60:seconds)
  const unit=seconds>60?'minute':'second'
- return 'The shared model is at its limit. Try again in '+amount+' '+unit+(amount===1?'':'s')+', or read a sample reply below.'
+ return 'Try again in '+amount+' '+unit+(amount===1?'':'s')+'. You can read an example while you wait.'
 }
 async function respond(){
  busy=true;q.readOnly=true;send.disabled=true;el('examples').hidden=true;el('reply').hidden=true
- el('status').classList.add('thinking')
- el('message').textContent='Considering your question…'
- const timer=setTimeout(()=>{el('message').textContent='Still composing. A first reply can take a little longer.'},18000)
+ const stopWaiting=startWaiting()
+ let reply
  try{
    const res=await fetch('https://art-of-war-inference.vercel.app/api/ask',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.value.trim()}),signal:AbortSignal.timeout(240000)})
    if(res.status===429){
      const info=await res.json().catch(()=>({}))
      const wait=info.retry||60
      retryAt=Date.now()+wait*1000
-     throw Error(waitMessage(wait))
+     return fail(waitMessage(wait))
    }
-   if(res.status===400)throw Error('Please ask a short question in plain text.')
-   if(res.status===422)throw Error('Please rephrase your question around the choice you face.')
-   if(!res.ok)throw Error('The cloud model is unavailable. Try again later or read a sample reply below.')
+   if(res.status===400)return fail('Write a short question in plain text.')
+   if(res.status===422)return fail('Try naming the choice you face. What are your options?')
+   if(!res.ok)return fail('Tzu-1.0 can’t answer right now. Try again later or read an example.')
    const out=await res.json()
-   if(typeof out.answer!=='string'||!out.answer.trim())throw Error('Please try a different question.')
-   display(out.answer)
- }catch(err){
-   el('examples').hidden=false
-   fail(err.message.startsWith('The ')||err.message.startsWith('Please ')?err.message:'Please try again in a few minutes. Your question is still here. You can also read a sample reply.')
+   if(typeof out.answer!=='string'||!out.answer.trim())return fail('Try asking another way.')
+   reply=out.answer
+ }catch{
+   fail('We couldn’t reach Tzu-1.0. Try again in a few minutes or read an example.')
  }finally{
-   clearTimeout(timer);busy=false;q.readOnly=false;send.disabled=false
-   el('status').classList.remove('thinking');el('message').textContent=''
+   stopWaiting()
+   busy=false;q.readOnly=false;send.disabled=false
+   if(!reply) el('examples').hidden=false
  }
+ if(reply) display(reply)
 }
 fetch('./examples.json').then(r=>r.json()).then(data=>{
   examples=data
   tiles()
-}).catch(()=>{el('example-title').textContent='Examples unavailable';el('more').hidden=true})
+}).catch(()=>{el('example-title').textContent='We couldn’t load the examples.';el('more').hidden=true})
 fetch('./edition.json').then(r=>r.json()).then(data=>{
   el('instruction').textContent=data.instruction
-}).catch(()=>{el('instruction').textContent='The deployment file could not be loaded.'})
+}).catch(()=>{el('instruction').textContent='We couldn’t load the style instruction.'})

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f2e9">
-<meta name="description" content="Ask Tzu-1.0 about an everyday decision. Read original AI counsel in the voice of The Art of War and explore the training and evaluation behind it.">
+<meta name="description" content="Ask Tzu-1.0 about a decision you face. It writes in the style of Sun Tzu. See how we trained it and where it gets things wrong.">
 <title>Sun TzAI · Counsel in the voice of Sun Tzu</title>
 <link rel="icon" href="./assets/seal.svg">
 <link rel="preload" href="./assets/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,7 @@
   <div class="intro">
    <p class="eyebrow">The Art of War</p>
    <h1>What weighs<br>on <em>your mind?</em></h1>
-   <p class="lede">Everyday counsel in the voice of Sun Tzu.</p>
+   <p class="lede">Tzu-1.0 answers in the style of Sun Tzu.</p>
   </div>
  </div>
  <div class="wrap body-width">
@@ -54,14 +54,18 @@
     <label for="question" class="overline"><svg aria-hidden="true"><use href="#ink"/></svg>Your question</label>
     <span id="count">0 / 550</span>
    </div>
-   <textarea id="question" placeholder="When should I stand my ground, and when should I yield?" required rows="2" minlength="4" maxlength="550" aria-describedby="privacy"></textarea>
+   <textarea id="question" placeholder="I keep covering for a friend. When do I say no?" required rows="2" minlength="4" maxlength="550" aria-describedby="privacy"></textarea>
    <div class="form-base">
-    <div id="privacy">Leave out private details. We count topics only.</div>
+    <div id="privacy">Skip names and private details. We count questions by topic.</div>
     <button id="send" type="submit">Seek counsel <svg aria-hidden="true"><use href="#arrow"/></svg></button>
    </div>
    <p id="error" role="alert" hidden></p>
   </form>
-  <div id="status" role="status" aria-live="polite" aria-atomic="true"><span class="wheel" aria-hidden="true"></span><span id="message"></span></div>
+  <span id="progress" class="sr" role="status"></span>
+  <div id="status">
+   <span class="wheel" aria-hidden="true"></span>
+   <div><p class="overline">While you wait</p><p id="message"></p></div>
+  </div>
   <section id="reply" aria-labelledby="source" hidden>
    <div class="answer-head"><h2 class="overline" id="source"></h2><button id="show" hidden>Show full answer</button></div>
    <p id="answer" tabindex="-1"></p>
@@ -72,8 +76,8 @@
   </section>
   <section id="examples" aria-labelledby="example-title">
    <div class="example-top">
-    <h2 id="example-title">Sample counsel</h2>
-    <button id="more"><svg aria-hidden="true"><use href="#again"/></svg>More examples</button>
+    <h2 id="example-title">Try an example</h2>
+    <button id="more"><svg aria-hidden="true"><use href="#again"/></svg>Show others</button>
    </div>
    <div class="tiles"></div>
    <span class="sr" id="example-notice" role="status"></span>
@@ -83,29 +87,29 @@
 
 <section id="training" role="tabpanel" aria-labelledby="t-training" class="chapter wrap" hidden tabindex="0">
  <p class="eyebrow">Training</p>
- <h1>Teaching a <em>voice</em></h1>
- <p class="lead">A question can be specific. The principle behind a good answer should travel. We trained a small model to find that principle and express it in the cadence of <i>The Art of War</i>.</p>
+ <h1>How we trained <em>Tzu-1.0</em></h1>
+ <p class="lead">When should you divide the work? A general and a volunteer crew might need the same advice. We trained Tzu-1.0 to answer both in the style of <i>The Art of War</i>.</p>
  <article>
-  <h2>01 <span>The source</span></h2>
-  <div><p>We checked 383 passages across all 13 chapters of <a href="https://www.gutenberg.org/ebooks/17405" target="_blank" rel="noreferrer">Lionel Giles’s 1910 translation</a>. The first experiment chose a passage. Tzu-1.0 writes a reply from the question alone, with a short style instruction.</p>
+  <h2>01 <span>The book</span></h2>
+  <div><p>Our first model picked a passage from the book. We checked 383 passages across all 13 chapters of <a href="https://www.gutenberg.org/ebooks/17405" target="_blank" rel="noreferrer">Lionel Giles’s 1910 translation</a>. Tzu-1.0 now writes its own reply from your question and a short instruction about style.</p>
   <figure><figcaption>Verified excerpt · Chapter II, §19</figcaption><blockquote>In war, then, let your great object be victory, not lengthy campaigns.</blockquote></figure>
-  <p>Most questions were generated for this project. The first training set also contains 37 questions sourced from OpenAssistant and Stack Exchange. We kept the <a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/blob/main/ATTRIBUTION.md" target="_blank" rel="noreferrer">credits and adaptations</a> and left out the forum answers.</p></div>
+  <p>We generated most of the questions. We also took 37 from OpenAssistant and Stack Exchange for the first training set. We <a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/blob/main/ATTRIBUTION.md" target="_blank" rel="noreferrer">credited the authors and documented our edits</a> but left out the original replies.</p></div>
  </article>
  <article>
-  <h2>02 <span>The teacher</span></h2>
-  <div><p>Gemma 4 26B A4B IT drafted original answers. Short private notes described the choice, the principle and the intended advice. The student learned only the final words of counsel.</p>
-  <p>Gemma 4 31B IT judged relevance, practical judgment, voice, directness and originality. We screened for copied passages, common openings, unfinished sentences and roleplay preambles.</p>
+  <h2>02 <span>Who wrote the answers?</span></h2>
+  <div><p>Gemma 4 26B A4B IT made brief notes on each choice, the principle at stake and what to recommend. It then wrote an answer. We trained the smaller model on the answers and kept the notes private.</p>
+  <p>Gemma 4 31B IT scored each reply on relevance, judgment, voice, directness and originality. We screened for copied text, repeated openings, unfinished sentences and introductions like “Sun Tzu said.” For 232 questions, we chose a passage from the book as the answer.</p>
   <div class="mix"><div role="img" aria-label="1,703 original answers and 232 verified excerpts"><i></i></div><span>1,703 original</span><span>232 excerpts</span></div>
   </div>
  </article>
  <article>
-  <h2>03 <span>The student</span></h2>
-  <div><p>We adapted Gemma 4 E4B IT on a Colab T4. Supervised fine-tuning (SFT) taught the model to complete each question with its target answer. The first pass used 1,935 pairs, plus 878 repetitions with a style instruction.</p>
-  <p>For group relative policy optimization (GRPO), the student wrote four replies to each new question. The judge scored the actual text. The optimizer increased the probability of stronger replies relative to their group while limiting movement away from the starting model.</p></div>
+  <h2>03 <span>How the model learned</span></h2>
+  <div><p>We trained Gemma 4 E4B IT on a T4 GPU in Colab. For supervised fine-tuning (SFT), we gave it 1,935 questions with answers. We repeated 878 pairs with a short instruction about style.</p>
+  <p>Next we tried group relative policy optimization (GRPO). The model wrote four replies to each new question. The judge scored all four. We used the differences in those scores to teach the model to favor the stronger replies.</p></div>
  </article>
  <article>
-  <h2>04 <span>A change of ground</span></h2>
-  <div><p>Would the same counsel help in another setting? We tried a second SFT pass on sets of three questions. Two shared a choice. In the third, a single detail changed what the adviser should recommend.</p>
+  <h2>04 <span>When should the advice change?</span></h2>
+  <div><p>For a second round of SFT, we grouped questions in threes. The first two ask the same thing in different settings. The third changes one fact. Here, every task falls at the same hour.</p>
   <figure><figcaption>Original training example · Two settings</figcaption>
    <p>How can I manage so many different things as if they were one?</p>
    <p>How can I keep track of a dozen different volunteer activities?</p>
@@ -115,8 +119,8 @@
    <p>How can I manage so many different tasks if each has to be done at the same hour?</p>
    <blockquote>No degree of haste puts one man in two places. Divide the charge and name the person answerable for each part.</blockquote>
   </figure>
-  <p>The teacher tried 640 sets. Of 469 structurally valid sets, 217 passed the judge. A coding assistant reviewed these, kept 160 and revised 225 of the 320 original maxims. We mixed the resulting 480 rows with 48 excerpts. A second GRPO round added scores for transfer and sensitivity to changed facts.</p>
-  <p>The <a href="#evaluation">final comparison</a> favored the earlier supervised model. Both GRPO rounds and the transfer experiments remain available for study.</p></div>
+  <p>The teacher drafted 640 sets. Our format checks ruled out all but 469. The judge accepted 217. A coding assistant kept 160 sets and edited 225 of their 320 maxims. We paired those maxims with 480 questions and added 48 examples from the book.</p>
+  <p>In the second GRPO round, we rewarded the model for recognizing the same choice in two settings and changing its advice when a key fact changed. The first supervised model still <a href="#evaluation">scored highest</a>.</p></div>
  </article>
  <div class="next"><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Training data ↗</a><a href="#hyperparameters">Hyperparameters →</a></div>
 </section>
@@ -124,7 +128,7 @@
 <section id="hyperparameters" role="tabpanel" aria-labelledby="t-hyperparameters" class="chapter wrap" hidden tabindex="0">
  <p class="eyebrow">Hyperparameters</p>
  <h1>Inside <em>Tzu-1.0</em></h1>
- <p class="lead">The release uses a low-rank adapter from the second epoch of the first supervised run. The base model stayed frozen.</p>
+ <p class="lead">We froze Gemma’s base weights and trained a low-rank adapter. Tzu-1.0 uses the adapter from the second epoch of our first supervised run.</p>
  <article><h2>01 <span>Model setup</span></h2>
   <div><dl>
    <dt>Base</dt><dd><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noreferrer">Gemma 4 E4B IT ↗</a></dd>
@@ -148,8 +152,8 @@
     <tr><th>Transfer SFT</th><td>2</td><td>4.5 × 10⁻⁵</td><td>172</td></tr>
     <tr><th>GRPO 2</th><td>1</td><td>3 × 10⁻⁶</td><td>76</td></tr>
    </tbody></table>
-   <p>Supervised batches contained up to eight examples. GRPO used four groups per batch, four replies per group and two updates per batch. Of 192 groups in each round, 188 and 152 respectively received varied rewards and contributed to training.</p>
-   <p>The policy ratio was clipped to 0.8–1.2. A KL penalty of 0.035 kept the student close to the frozen policy at the start of each round.</p>
+   <p>We used up to eight examples per supervised batch. For GRPO, we grouped four replies per question and four questions per batch. We updated the model twice per batch.</p>
+   <p>We skipped questions when all four replies earned the same reward. That left 188 of 192 questions in round one and 152 of 192 in round two. We clipped the policy ratio to 0.8–1.2 and used a KL penalty of 0.035 to keep the model close to its starting policy each round.</p>
   </div>
  </article>
  <article><h2>03 <span>Data splits</span></h2>
@@ -157,15 +161,15 @@
    <dt>Initial SFT</dt><dd>1,935 pairs · 2,813 views per epoch</dd>
    <dt>Transfer SFT</dt><dd>528 pairs · 688 views per epoch</dd>
    <dt>Reinforcement</dt><dd>384 questions · 1,536 sampled replies</dd>
-   <dt>Initial validation</dt><dd>64 guided · 24 also asked plain</dd>
+   <dt>Initial validation</dt><dd>64 with a style instruction · 24 again without it</dd>
    <dt>Transfer validation</dt><dd>8 families · 24 questions</dd>
    <dt>Held-out families</dt><dd>24 families · 72 questions</dd>
-   <dt>Held-out dilemmas</dt><dd>104 guided · 64 also asked plain</dd>
-  </dl><p>A view is one appearance of a question during training, with or without a style instruction. Some questions recur across stages.</p></div>
+   <dt>Held-out dilemmas</dt><dd>104 with a style instruction · 64 again without it</dd>
+  </dl><p>We count a view each time the model sees a question during training. We reuse some questions across stages.</p></div>
  </article>
  <article><h2>04 <span>Live inference</span></h2>
-  <div><p>The Space sends the question to a CPU sandbox running llama.cpp with a Q4_K_M base and the full-precision adapter. The browser never needs the weights.</p>
-  <p>The first attempt uses greedy decoding with a 122-token ceiling. If the output fails format checks, up to two retries use temperatures 0.54 and 0.70. The page reveals the checked reply word by word. No private reasoning is displayed.</p>
+  <div><p>Your browser sends the question to Vercel. A CPU runs llama.cpp with a Q4_K_M base model and the full-precision adapter. Your browser never downloads the weights.</p>
+  <p>On the first try, the model picks the most likely next token each time, up to 122 tokens. If the reply fails our format checks, we retry up to twice at temperatures of 0.54 and 0.70. The page waits for the full reply to pass those checks, then shows just the answer, word by word.</p>
    <details><summary>Read the exact style instruction</summary><p id="instruction"></p></details>
    <p><a href="https://huggingface.co/karthiksing05/Tzu-1.0/blob/main/adapter_config.json" target="_blank" rel="noreferrer">Adapter configuration ↗</a> &nbsp; <a href="https://github.com/karthiksing05/sun-tzai/blob/main/persona/learner.py" target="_blank" rel="noreferrer">Training code ↗</a></p>
   </div>
@@ -176,17 +180,17 @@
 <section id="evaluation" role="tabpanel" aria-labelledby="t-evaluation" class="chapter wrap" hidden tabindex="0">
  <p class="eyebrow">Evaluation</p>
  <h1>Where it <em>falls short</em></h1>
- <p class="lead">Tzu-1.0 earned strong ratings on 39 of 104 first attempts. A sentence can sound wise and still miss the choice that matters.</p>
- <article><h2>01 <span>The comparison</span></h2>
-  <div><p>The test included 26 broad questions, 26 detailed dilemmas, 12 review questions and 40 held-out questions from the original collection. Each model answered freely, with the same short instruction and no retries.</p>
+ <p class="lead">The judge rated 39 of Tzu-1.0’s 104 answers strong on the first try. The model often stuck to the same advice when a new fact called for a different approach.</p>
+ <article><h2>01 <span>How the models scored</span></h2>
+  <div><p>We gave each model the same style instruction and one try at each question. The test covered 26 broad questions, 26 detailed dilemmas, 12 review prompts and 40 questions we set aside from the original collection.</p>
   <figure class="bars"><figcaption>Strong answers out of 104</figcaption>
    <div><span>Initial SFT · Tzu-1.0</span><strong>39</strong></div><progress max="104" value="39" aria-label="Initial SFT strong answers">39</progress>
    <div><span>Transfer SFT</span><strong>31</strong></div><progress max="104" value="31" aria-label="Transfer SFT strong answers">31</progress>
    <div><span>GRPO 2</span><strong>34</strong></div><progress max="104" value="34" aria-label="GRPO 2 strong answers">34</progress>
   </figure>
-  <p>Gemma 4 31B IT scored each criterion from 0 to 4. A strong answer needed at least 3 on every criterion except originality, with no detected preamble or truncation.</p>
-  <details><summary>See the seven scores and plain questions</summary>
-   <table><caption>Mean grades for 104 guided replies per model</caption>
+  <p>Gemma 4 31B IT scored each reply from 0 to 4 on seven criteria. We counted a reply as strong if it scored at least 3 on every criterion except originality and passed our checks for preambles and cut-off endings.</p>
+  <details><summary>Compare scores with and without the style instruction</summary>
+   <table><caption>Average scores on 104 replies with the style instruction</caption>
    <thead><tr><th>Criterion</th><th>Initial</th><th>Transfer</th><th>GRPO 2</th></tr></thead>
    <tbody>
     <tr><th>Relevance</th><td>2.88</td><td>2.35</td><td>2.54</td></tr>
@@ -197,18 +201,19 @@
     <tr><th>Transfer</th><td>2.71</td><td>2.19</td><td>2.38</td></tr>
     <tr><th>Distinction</th><td>2.19</td><td>1.74</td><td>1.88</td></tr>
    </tbody></table>
-   <p>Without the instruction, the three stages earned 11, 12 and 17 strong ratings respectively on a common subset of 64 questions. Tzu-1.0’s 104 guided answers had no detected framing, one truncation, no nine-word source matches and one eight-word match to original training text.</p>
+   <p>We asked 64 of those questions again without the instruction. Tzu-1.0 gave 11 strong replies, transfer SFT gave 12 and GRPO 2 gave 17.</p>
+   <p>We also checked all 104 Tzu-1.0 replies with the instruction. We found one unfinished answer and no roleplay introductions. No reply matched nine consecutive words from the book. One matched eight words from an original training answer.</p>
   </details></div>
  </article>
  <article><h2>02 <span>Changing the facts</span></h2>
-  <div><p>Each of 24 families contained two unrelated situations with a shared choice and a third where one detail called for different advice.</p>
-   <p>Tzu-1.0 earned a passing transfer grade on both settings in <strong>12 of 24</strong> families. Only <strong>3 of 24</strong> passed the distinction test on both sides of the change. The judge scored each reply separately. This measures whether the replies fit their own situation, with no direct comparison of their logic.</p>
-   <details><summary>How we chose the release</summary><p>We compared nine trained configurations and an untuned control on eight validation families. The score gave 80% weight to answer utility adjusted for repetitive openings and 20% to paired success. Initial SFT scored 0.4515. The closest GRPO variant scored 0.4281 with a different prompt and half the training alpha. We froze the rule before reading held-out grades.</p>
-   <p>Eight families are a small sample. Some configurations share the same weights. The judge also supplied training rewards and belongs to the student’s model family.</p></details>
+  <div><p>We wrote 24 sets of three questions. Two questions put the same choice in different settings. The third changed one fact that should change the advice.</p>
+   <p>Tzu-1.0 handled both settings well in <strong>12 of 24</strong> sets. When we changed a key fact, it passed both sides of the test in just <strong>3 of 24</strong>. The judge scored each reply separately, so these scores tell us how well each answer fit its question. The judge never compared the replies side by side.</p>
+   <details><summary>Why we chose the first supervised model</summary><p>We tested nine configurations and the original Gemma model on eight sets of validation questions. We gave answer quality 80% of the score, with a penalty for repeated openings. We gave the remaining 20% to success on both questions in a pair. We set this rule before we read the final test scores.</p>
+   <p>Initial SFT scored 0.4515. The closest GRPO variant scored 0.4281 with a different prompt and half the training alpha. Eight sets make a small sample, and some configurations share weights. The judge also belongs to the Gemma family and supplied the training rewards.</p></details>
   </div>
  </article>
  <article><h2>03 <span>Blind reading</span></h2>
-  <div><p>A coding assistant read 155 distinct answers to 64 questions with checkpoint names hidden. In 21 groups it found no answer worth recommending. The later models sometimes gave a sharper distinction.</p>
+  <div><p>We hid the model names and asked a coding assistant to read 155 distinct replies to 64 questions. It found no answer worth recommending for 21 questions. On this one, it preferred GRPO 2.</p>
    <figure><figcaption>One question, two replies</figcaption>
     <p>I don't know whether I'm being patient or avoiding something. How can I tell?</p>
     <blockquote>Observe the stillness of your spirit. If the quiet brings clarity, you cultivate patience. If the quiet breeds only a restless desire to flee, you are merely postponing the inevitable.</blockquote>
@@ -216,15 +221,15 @@
     <blockquote>Observe the cost of delay. If the delay preserves the means to act when the opportunity arrives, it is patience. If it preserves only the comfort of the present, it is evasion.</blockquote>
     <cite>GRPO 2</cite>
    </figure>
-   <p>The reader preferred the second answer here. It gives a test you can use even when you feel anxious. Both replies are model writing. Neither is a historical quotation.</p>
-   <p>Use this model for everyday reflection. It can invent motives, repeat metaphors or give poor advice with confidence. The live CPU model also uses different quantization from the evaluation run.</p>
+   <p>The first reply asks how waiting feels. The second asks what waiting costs you. You can use that test even when you feel anxious. Both models wrote their own replies.</p>
+   <p>Tzu-1.0 can invent motives, repeat itself or give bad advice with confidence. The website also uses a different form of quantization than we used in these tests, so you may see different answers.</p>
   </div>
  </article>
  <div class="next"><a href="https://github.com/karthiksing05/sun-tzai/blob/main/reports/voice-final-review.md" target="_blank" rel="noreferrer">Blind review ↗</a><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona/tree/main/suite/reports/voice" target="_blank" rel="noreferrer">Full evaluations ↗</a><a href="#counsel">Back to counsel →</a></div>
 </section>
 </main>
 <footer class="wrap">
- <p>AI writing inspired by the Giles translation. For everyday reflection.</p>
+ <p>Tzu-1.0 writes its own replies. Use your judgment.</p>
  <div><button id="motion" type="button">Pause motion</button><a href="https://huggingface.co/datasets/karthiksing05/art-of-war-persona" target="_blank" rel="noreferrer">Dataset ↗</a><a href="https://github.com/karthiksing05/sun-tzai" target="_blank" rel="noreferrer">GitHub ↗</a></div>
 </footer>
 <script type="module" src="./counsel.js"></script>
