@@ -8,6 +8,17 @@ def good(text):
     t=''.join(c for c in unicodedata.normalize('NFKD',text) if not unicodedata.combining(c)).lower()
     return (4<=len(t.split())<=86 and t[-1:] in ['.','!','?'] and not re.search(
         r'(?:[<>|#*]|\bsun\s*(?:tzu|zi|tsu)|the art of war|master sun|if i were|i would say|as (?:an? )?(?:ai|language model|strategist)|the answer is|the following|(?:dilemma|reasoning|thought|principle|analysis|final|advice|answer|chapter|strategy)\s*[:|]|[\u4e00-\u9fff]|^["“]|^here (?:is|are)|^according to|^\d+[.)]|\n\s*[-•])',t))
+def reserve(path,now):
+    """Called under the existing request lock. No user or question data."""
+    recent=json.loads(path.read_text()) if path.exists() else []
+    recent=[t for t in recent if t>now-3600]
+    if len(recent)>=12:
+        return max(1,3600-(now-recent[0]))
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(recent+[now]))
+    os.replace(tmp,path)
+    return 0
+
 def main():
     assert re.fullmatch(r'[a-f0-9]{32}',sys.argv[1])
     file=Path('/tmp')/(sys.argv[1]+'.txt')
@@ -18,6 +29,8 @@ def main():
     lock=open('request.lock','a')
     try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:return respond(dict(error='busy'))
+    wait=reserve(Path('starts.json'),int(time.time()))
+    if wait:return respond(dict(error='capacity',retry=wait))
     cfg=json.loads(Path('edition.json').read_text())
     host='http://127.0.0.1:8317'
     env=dict(os.environ,LD_LIBRARY_PATH=str(root/'cpu'),OMP_NUM_THREADS='4')

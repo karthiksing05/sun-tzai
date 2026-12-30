@@ -18,3 +18,9 @@ npm ci
 node sandbox.mjs init
 node sandbox.mjs status
 ```
+
+## Keeping the demo available
+
+From the linked server directory, `node firewall.mjs` checks the project's active limit. To install the [rule](rate-limit.json) on a new deployment, use `node firewall.mjs apply`. The script checks the Hobby plan and refuses to replace an existing rate limit. [Vercel's WAF](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) counts POST requests to the question route per IP in fixed ten-minute windows, with five allowed per window. Shared networks can hit this together. Browser preflight requests are exempt. Browser-side feedback is advisory because a firewall response may lack CORS headers.
+
+Inside the existing request lock, the inference worker records at most twelve start times, even across restarts of the same persistent sandbox. It admits at most twelve jobs in a rolling hour. A rejected job does not start llama.cpp. This protects against bursts across multiple addresses. These limits cannot guarantee uptime or a full month of free capacity. Run `python scripts/test_limits.py` from the project root for a local test.

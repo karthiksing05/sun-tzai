@@ -12,9 +12,9 @@ export default async function ask(req,res){
   res.setHeader('Access-Control-Max-Age','600')
   if(req.method==='OPTIONS')return res.status(204).end()
   if(req.method!=='POST')return res.status(405).end()
-  if(!req.headers['content-type']?.startsWith('application/json')||Number(req.headers['content-length']||0)>4096)return res.status(400).end()
+  if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json'||Number(req.headers['content-length']||0)>4096)return res.status(400).end()
   const q=typeof req.body?.question==='string'?req.body.question.trim():''
-  if(q.length<4||q.length>550||/[<>|\x00-\x08]/.test(q))return res.status(400).json({error:'question'})
+  if(q.length<4||q.length>550||!/\p{L}/u.test(q)||/(\S)\1{24}/u.test(q)||/[<>|\x00-\x08]/.test(q))return res.status(400).json({error:'question'})
   try{
     const vm=await Sandbox.get({name:'strategist-cpu',resume:true})
     const id=randomUUID().replaceAll('-','')
@@ -22,8 +22,13 @@ export default async function ask(req,res){
     const c=await vm.runCommand('timeout',['200','python3','counsel/answer.py',id])
     if(c.exitCode!==0)return res.status(503).json({error:'unavailable'})
     const r=JSON.parse(await c.stdout())
+    if(r.error==='capacity'||r.error==='busy'){
+      const retry=r.error==='busy'?15:Math.max(1,Math.min(3600,r.retry||60))
+      res.setHeader('Retry-After',String(retry))
+      return res.status(429).json({error:r.error,retry})
+    }
     if(r.answer&&r.revision)return res.status(200).json({answer:r.answer,revision:r.revision})
-    return res.status(r.error==='busy'?429:422).json({error:r.error})
+    return res.status(422).json({error:r.error})
   }catch(e){
     console.warn('Inference unavailable',e.name,e.statusCode||e.status||'')
     return res.status(503).json({error:'unavailable'})

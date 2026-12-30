@@ -18,3 +18,5 @@ The historical quotation experiment used `pilot_supplement.py`, `graded.py`, `pr
 The maintainer's `final_update.py` promotes a checkpoint in the existing model repository using a server-side copy and verifies its SHA-256. It requires the publication account and an explicit publication argument. Inspect the destination and prepared release directory first.
 
 Use `python scripts/publish_space.py username/space` to preview the committed site files in Git. Add `--publish` to upload them to your existing static Space. Update the API and origins before publishing your own instance.
+
+For the public demo checks, run `python scripts/test_limits.py` and `node scripts/test-guards.cjs` from the repository root. The second script needs Chrome and Playwright Core. Its API responses are simulated so it consumes no live model capacity.
